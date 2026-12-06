@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth";
+import { getAdminBookings } from "@/lib/admin-data";
+import { hasPermission } from "@/lib/rbac";
+import { AdminBookingsClient } from "@/components/admin/AdminBookingsClient";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Persetujuan Booking Studio",
+};
+
+function fmtDateTime(d: Date | string): string {
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(d));
+}
+
+export default async function AdminBookingsPage() {
+  const user = await getCurrentUser();
+  if (!user || !user.isAdmin) redirect("/login");
+
+  const rows = await getAdminBookings();
+  const canApprove = hasPermission(
+    user.permissions,
+    user.role,
+    "approve_bookings"
+  );
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
+          Persetujuan Booking Studio STM
+        </h1>
+        <p className="mt-0.5 text-xs text-slate-500">
+          Periksa surat izin dan setujui jadwal latihan band tanpa bentrok.
+        </p>
+      </div>
+
+      <AdminBookingsClient
+        canApprove={canApprove}
+        rows={rows.map((r) => ({
+          id: r.id,
+          status: r.status,
+          startFormatted: fmtDateTime(r.startTime),
+          endFormatted: fmtDateTime(r.endTime),
+          purpose: r.purpose,
+          permissionLetterUrl: r.permissionLetterUrl,
+          userName: r.userName,
+          userEmail: r.userEmail,
+          userClass: r.userClass,
+        }))}
+      />
+    </div>
+  );
+}
