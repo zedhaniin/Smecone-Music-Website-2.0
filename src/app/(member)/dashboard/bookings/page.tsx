@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ExternalLink, FileText, Plus } from "lucide-react";
+import { ExternalLink, FileText } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { getMemberDashboardData } from "@/lib/member-data";
 import { InteractiveCalendar } from "@/components/dashboard/InteractiveCalendar";
 import { StatusBadge } from "@/components/dashboard/StatusBadge";
+import { KineticText } from "@/components/ui/KineticText";
+import { InteractiveHoverButton } from "@/components/ui/InteractiveHoverButton";
 
 export const dynamic = "force-dynamic";
 
@@ -52,21 +54,21 @@ export default async function MemberBookingsPage({
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
-            Ruang Studio STM — Reservasi Saya
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-stage-950">
+            <KineticText text="Ruang Studio STM" />
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600">
             Cek jadwal Studio Musik (STM) dan pantau status booking ruangan.
           </p>
         </div>
 
-        <Link
+        <InteractiveHoverButton
           href="/dashboard/bookings/new"
-          className="inline-flex items-center gap-2 self-start rounded-2xl bg-brand-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700"
+          variant="primary"
+          className="self-start rounded-full px-5 py-2.5 text-xs"
         >
-          <Plus className="h-4 w-4" />
-          <span>Booking Studio STM</span>
-        </Link>
+          Booking Studio STM
+        </InteractiveHoverButton>
       </div>
 
       {/* Filter Tabs */}
@@ -84,10 +86,10 @@ export default async function MemberBookingsPage({
                 ? "/dashboard/bookings"
                 : `/dashboard/bookings?status=${tab.key}`
             }
-            className={`rounded-2xl px-4 py-2 text-xs font-extrabold transition ${
+            className={`rounded-full border-2 border-stage-950 px-4 py-2 text-xs font-extrabold transition-all ${
               statusFilter === tab.key
-                ? "bg-brand-950 text-white shadow-sm"
-                : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                ? "bg-stage-950 text-white"
+                : "bg-white text-stage-950 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-50 hover:shadow-[3px_3px_0px_#090514]"
             }`}
           >
             {tab.label}
@@ -96,15 +98,15 @@ export default async function MemberBookingsPage({
       </div>
 
       {/* Bookings Table */}
-      <div className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-3xl border-2 border-stage-950 bg-white">
         {filtered.length === 0 ? (
-          <div className="p-12 text-center text-xs font-semibold text-slate-500">
+          <div className="p-12 text-center text-xs font-bold text-slate-500">
             Belum ada riwayat booking Studio STM pada kategori ini.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-100 bg-slate-50/80 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+              <thead className="border-b-2 border-stage-950 bg-brand-50 font-mono text-[11px] font-extrabold uppercase tracking-wider text-stage-950">
                 <tr>
                   <th className="px-6 py-4">Keperluan Latihan</th>
                   <th className="px-6 py-4">Waktu Mulai</th>
@@ -113,13 +115,13 @@ export default async function MemberBookingsPage({
                   <th className="px-6 py-4">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y-2 divide-slate-100">
                 {filtered.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50/70">
-                    <td className="px-6 py-4 font-extrabold text-slate-900">
+                  <tr key={item.id} className="transition hover:bg-slate-50">
+                    <td className="px-6 py-4 font-extrabold text-stage-950">
                       {item.purpose}
                     </td>
-                    <td className="px-6 py-4 font-semibold text-slate-700">
+                    <td className="px-6 py-4 font-bold text-slate-700">
                       {new Intl.DateTimeFormat("id-ID", {
                         day: "2-digit",
                         month: "short",
@@ -128,7 +130,7 @@ export default async function MemberBookingsPage({
                         minute: "2-digit",
                       }).format(new Date(item.startTime))}
                     </td>
-                    <td className="px-6 py-4 font-semibold text-slate-700">
+                    <td className="px-6 py-4 font-bold text-slate-700">
                       {new Intl.DateTimeFormat("id-ID", {
                         day: "2-digit",
                         month: "short",
@@ -143,7 +145,7 @@ export default async function MemberBookingsPage({
                           href={item.permissionLetterUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-bold text-brand-700 hover:bg-brand-50"
+                          className="inline-flex items-center gap-1.5 rounded-full border-2 border-stage-950 bg-white px-3 py-1.5 text-xs font-extrabold text-brand-700 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-50 hover:shadow-[3px_3px_0px_#090514]"
                         >
                           <FileText className="h-3.5 w-3.5" />
                           <span>Lihat Berkas</span>
@@ -165,10 +167,10 @@ export default async function MemberBookingsPage({
       </div>
 
       {/* Room Calendar */}
-      <div className="rounded-3xl border border-slate-200/70 bg-white p-6 sm:p-8 shadow-sm">
-        <h3 className="mb-4 text-base font-extrabold text-slate-900">
+      <div className="rounded-3xl border-2 border-stage-950 bg-white p-6 sm:p-8">
+        <h2 className="font-display mb-4 text-lg font-extrabold text-stage-950">
           Kalender Ketersediaan Studio STM
-        </h3>
+        </h2>
         <InteractiveCalendar events={studioEvents} todayStr={todayStr} />
       </div>
     </div>

@@ -129,10 +129,10 @@ export function AdminUsersClient({
     <div className="space-y-5">
       {feedback && (
         <div
-          className={`rounded-2xl border px-4 py-3 text-xs font-bold ${
+          className={`rounded-2xl border-2 border-stage-950 px-4 py-3 text-xs font-bold ${
             feedback.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-rose-200 bg-rose-50 text-rose-800"
+              ? "bg-emerald-50 text-emerald-900"
+              : "bg-rose-50 text-rose-900"
           }`}
         >
           {feedback.text}
@@ -147,18 +147,18 @@ export function AdminUsersClient({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari nama, email, atau kelas siswa..."
-            className="w-full rounded-2xl border border-slate-200 bg-white py-2.5 pl-11 pr-4 text-xs font-semibold text-slate-800 focus:border-brand-500 focus:outline-none"
+            className="w-full rounded-2xl border-2 border-stage-950 bg-white py-2.5 pl-11 pr-4 text-xs font-semibold text-stage-950 transition-all focus:border-brand-600 focus:shadow-[4px_4px_0px_#6d28d9] focus:outline-none"
           />
         </div>
-        <span className="text-xs font-bold text-slate-500">
+        <span className="inline-flex self-start rounded-full border-2 border-stage-950 bg-brand-50 px-3.5 py-1.5 font-mono text-xs font-extrabold text-brand-800 sm:self-auto">
           Total {filtered.length} akun
         </span>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-3xl border-2 border-stage-950 bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-100 bg-slate-50/80 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+            <thead className="border-b-2 border-stage-950 bg-brand-50 font-mono text-[11px] font-extrabold uppercase tracking-wider text-stage-950">
               <tr>
                 <th className="px-5 py-4">Siswa / Pengurus</th>
                 <th className="px-5 py-4">Status OTP & Akun</th>
@@ -167,38 +167,38 @@ export function AdminUsersClient({
                 <th className="px-5 py-4 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y-2 divide-slate-100">
               {filtered.map((user) => (
-                <tr key={user.id} className="hover:bg-slate-50/70">
+                <tr key={user.id} className="transition hover:bg-slate-50">
                   <td className="px-5 py-4">
-                    <p className="font-extrabold text-slate-900">{user.name}</p>
-                    <p className="text-[11px] text-slate-500">{user.email}</p>
+                    <p className="font-extrabold text-stage-950">{user.name}</p>
+                    <p className="text-[11px] font-medium text-slate-500">{user.email}</p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {user.className && (
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
+                        <span className="rounded-full border border-stage-950 bg-slate-100 px-2.5 py-0.5 text-[10px] font-extrabold text-stage-950">
                           {user.className}
                         </span>
                       )}
                       {user.instrumentDivision && (
-                        <span className="rounded-md bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-700">
+                        <span className="rounded-full border border-stage-950 bg-brand-50 px-2.5 py-0.5 text-[10px] font-extrabold text-brand-800">
                           {user.instrumentDivision}
                         </span>
                       )}
                     </div>
                   </td>
                   <td className="px-5 py-4">
-                    <div className="flex flex-col gap-1 items-start">
+                    <div className="flex flex-col items-start gap-1">
                       <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
+                        className={`inline-flex items-center gap-1 rounded-full border-2 border-stage-950 px-2.5 py-0.5 text-[10px] font-extrabold ${
                           user.isApproved
-                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                            : "bg-amber-50 text-amber-700 border border-amber-200"
+                            ? "bg-emerald-100 text-emerald-900"
+                            : "bg-amber-100 text-amber-900"
                         }`}
                       >
                         {user.isApproved ? "Aktif" : "Menunggu / Nonaktif"}
                       </span>
                       {user.emailVerified && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-700">
                           <ShieldCheck className="h-3 w-3" /> OTP Verified
                         </span>
                       )}
@@ -215,7 +215,7 @@ export function AdminUsersClient({
                             role: e.target.value,
                           })
                         }
-                        className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-brand-500 focus:outline-none"
+                        className="rounded-xl border-2 border-stage-950 bg-white px-2.5 py-1.5 text-xs font-extrabold text-stage-950 focus:border-brand-600 focus:outline-none"
                       >
                         {roles.map((r) => (
                           <option key={r.slug} value={r.slug}>
@@ -224,12 +224,12 @@ export function AdminUsersClient({
                         ))}
                       </select>
                     ) : (
-                      <span className="font-bold text-slate-700">
+                      <span className="font-extrabold text-stage-950">
                         {user.roleLabel}
                       </span>
                     )}
                   </td>
-                  <td className="px-5 py-4 text-[11px] font-semibold text-slate-600">
+                  <td className="px-5 py-4 text-[11px] font-bold text-slate-600">
                     {user.borrowingsCount} Pinjam • {user.bookingsCount} Studio
                   </td>
                   <td className="px-5 py-4 text-right">
@@ -237,7 +237,7 @@ export function AdminUsersClient({
                       <button
                         type="button"
                         onClick={() => setDrawerUser(user)}
-                        className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-extrabold text-slate-700 hover:bg-brand-50 hover:text-brand-700"
+                        className="inline-flex items-center gap-1 rounded-full border-2 border-stage-950 bg-white px-3.5 py-1.5 font-extrabold text-stage-950 transition-all hover:-translate-y-0.5 hover:bg-brand-50 hover:text-brand-700 hover:shadow-[3px_3px_0px_#090514]"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         <span>Detail</span>
@@ -248,7 +248,7 @@ export function AdminUsersClient({
                           type="button"
                           disabled={busyId === user.id}
                           onClick={() => deleteUser(user.id, user.name)}
-                          className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100"
+                          className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-stage-950 bg-rose-50 text-rose-700 transition hover:bg-rose-500 hover:text-white"
                           title="Hapus User"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -271,7 +271,7 @@ export function AdminUsersClient({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setDrawerUser(null)}
-            className="fixed inset-0 z-50 flex justify-end bg-slate-950/60 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex justify-end bg-stage-950/60 backdrop-blur-xs"
           >
             <motion.div
               initial={{ x: "100%" }}
@@ -279,62 +279,62 @@ export function AdminUsersClient({
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
-              className="flex h-full w-full max-w-md flex-col justify-between bg-white p-6 shadow-2xl overflow-y-auto"
+              className="flex h-full w-full max-w-md flex-col justify-between overflow-y-auto border-l-2 border-stage-950 bg-white p-6"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div className="flex items-center justify-between border-b-2 border-slate-100 pb-4">
                   <div>
-                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-brand-600">
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-brand-600">
                       Verifikasi Identitas Siswa
                     </p>
-                    <h3 className="text-lg font-extrabold text-slate-900">
+                    <h3 className="font-display text-lg font-extrabold text-stage-950">
                       {drawerUser.name}
                     </h3>
                   </div>
                   <button
                     type="button"
                     onClick={() => setDrawerUser(null)}
-                    className="rounded-xl bg-slate-100 p-2 text-slate-500 hover:bg-slate-200"
+                    className="rounded-xl border-2 border-stage-950 bg-white p-1.5 text-stage-950 hover:bg-brand-50"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 </div>
 
                 <div className="mt-5 space-y-4 text-xs">
-                  <div className="rounded-2xl border border-slate-200/80 bg-slate-50 p-4 space-y-2.5">
+                  <div className="space-y-2.5 rounded-2xl border-2 border-stage-950 bg-slate-50 p-4">
                     <div className="flex justify-between">
-                      <span className="text-slate-500">Email</span>
-                      <span className="font-bold text-slate-900">
+                      <span className="font-semibold text-slate-500">Email</span>
+                      <span className="font-extrabold text-stage-950">
                         {drawerUser.email}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-500">Kelas / Jurusan</span>
-                      <span className="font-bold text-slate-900">
+                      <span className="font-semibold text-slate-500">Kelas / Jurusan</span>
+                      <span className="font-extrabold text-stage-950">
                         {drawerUser.className || "Belum diisi"}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-500">No. WhatsApp</span>
-                      <span className="font-bold text-slate-900">
+                      <span className="font-semibold text-slate-500">No. WhatsApp</span>
+                      <span className="font-extrabold text-stage-950">
                         {drawerUser.phone || "Belum diisi"}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-500">Divisi Musik</span>
-                      <span className="font-bold text-brand-700">
+                      <span className="font-semibold text-slate-500">Divisi Musik</span>
+                      <span className="font-extrabold text-brand-700">
                         {drawerUser.instrumentDivision || "Belum dipilih"}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-500">Role Sistem</span>
-                      <span className="font-bold text-slate-900">
+                      <span className="font-semibold text-slate-500">Role Sistem</span>
+                      <span className="font-extrabold text-stage-950">
                         {drawerUser.roleLabel}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-500">Verifikasi OTP</span>
-                      <span className="inline-flex items-center gap-1 font-bold text-emerald-700">
+                      <span className="font-semibold text-slate-500">Verifikasi OTP</span>
+                      <span className="inline-flex items-center gap-1 font-extrabold text-emerald-700">
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         {drawerUser.emailVerified
                           ? "Terverifikasi"
@@ -348,7 +348,7 @@ export function AdminUsersClient({
                       href={toWhatsappUrl(drawerUser.phone)!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-xs font-extrabold text-white shadow-md transition hover:bg-emerald-700"
+                      className="flex w-full items-center justify-center gap-2 rounded-full border-2 border-stage-950 bg-emerald-500 px-4 py-3 text-xs font-extrabold text-white transition-all hover:-translate-y-0.5 hover:bg-emerald-600 hover:shadow-[4px_4px_0px_#090514]"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>Chat WhatsApp Siswa</span>
@@ -358,7 +358,7 @@ export function AdminUsersClient({
               </div>
 
               {canApprove && (
-                <div className="mt-6 flex gap-3 border-t border-slate-100 pt-4">
+                <div className="mt-6 flex gap-3 border-t-2 border-slate-100 pt-4">
                   {drawerUser.isApproved ? (
                     <button
                       type="button"
@@ -366,7 +366,7 @@ export function AdminUsersClient({
                       onClick={() =>
                         patchUser(drawerUser.id, { action: "reject" })
                       }
-                      className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-rose-600 px-4 py-3 text-xs font-extrabold text-white hover:bg-rose-700 disabled:opacity-60"
+                      className="flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-stage-950 bg-rose-500 px-4 py-3 text-xs font-extrabold text-white transition-all hover:-translate-y-0.5 hover:bg-rose-600 hover:shadow-[4px_4px_0px_#090514] disabled:opacity-60"
                     >
                       {busyId === drawerUser.id && (
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -380,7 +380,7 @@ export function AdminUsersClient({
                       onClick={() =>
                         patchUser(drawerUser.id, { action: "approve" })
                       }
-                      className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-brand-600 px-4 py-3 text-xs font-extrabold text-white hover:bg-brand-700 disabled:opacity-60"
+                      className="flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-stage-950 bg-brand-600 px-4 py-3 text-xs font-extrabold text-white transition-all hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#090514] disabled:opacity-60"
                     >
                       {busyId === drawerUser.id && (
                         <Loader2 className="h-4 w-4 animate-spin" />

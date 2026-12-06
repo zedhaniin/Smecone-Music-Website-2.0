@@ -64,10 +64,10 @@ export function AdminBookingsClient({
     <div className="space-y-5">
       {feedback && (
         <div
-          className={`rounded-2xl border px-4 py-3 text-xs font-bold ${
+          className={`rounded-2xl border-2 border-stage-950 px-4 py-3 text-xs font-bold ${
             feedback.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-rose-200 bg-rose-50 text-rose-800"
+              ? "bg-emerald-50 text-emerald-900"
+              : "bg-rose-50 text-rose-900"
           }`}
         >
           {feedback.text}
@@ -94,10 +94,10 @@ export function AdminBookingsClient({
             key={tab.key}
             type="button"
             onClick={() => setFilter(tab.key)}
-            className={`rounded-2xl px-4 py-2 text-xs font-extrabold transition ${
+            className={`rounded-full border-2 border-stage-950 px-4 py-2 text-xs font-extrabold transition-all ${
               filter === tab.key
-                ? "bg-brand-950 text-white shadow-sm"
-                : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                ? "bg-brand-600 text-white shadow-[3px_3px_0px_#090514]"
+                : "bg-white text-stage-950 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-50 hover:shadow-[3px_3px_0px_#090514]"
             }`}
           >
             {tab.label}
@@ -105,15 +105,15 @@ export function AdminBookingsClient({
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-3xl border-2 border-stage-950 bg-white">
         {filtered.length === 0 ? (
-          <div className="p-12 text-center text-xs font-semibold text-slate-500">
+          <div className="p-12 text-center text-xs font-bold text-slate-500">
             Belum ada permohonan booking studio pada kategori ini.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-100 bg-slate-50/80 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+              <thead className="border-b-2 border-stage-950 bg-brand-50 font-mono text-[11px] font-extrabold uppercase tracking-wider text-stage-950">
                 <tr>
                   <th className="px-5 py-4">Pemohon</th>
                   <th className="px-5 py-4">Keperluan</th>
@@ -123,21 +123,21 @@ export function AdminBookingsClient({
                   {canApprove && <th className="px-5 py-4 text-right">Aksi</th>}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y-2 divide-slate-100">
                 {filtered.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50/70">
+                  <tr key={item.id} className="transition hover:bg-slate-50">
                     <td className="px-5 py-4">
-                      <p className="font-extrabold text-slate-900">
+                      <p className="font-extrabold text-stage-950">
                         {item.userName}
                       </p>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[11px] font-semibold text-slate-500">
                         {item.userClass || item.userEmail}
                       </p>
                     </td>
-                    <td className="px-5 py-4 font-bold text-slate-800 max-w-xs">
+                    <td className="max-w-xs px-5 py-4 font-bold text-stage-950">
                       {item.purpose}
                     </td>
-                    <td className="px-5 py-4 font-semibold text-slate-700">
+                    <td className="px-5 py-4 font-bold text-slate-700">
                       {item.startFormatted} → {item.endFormatted}
                     </td>
                     <td className="px-5 py-4">
@@ -146,14 +146,14 @@ export function AdminBookingsClient({
                           href={item.permissionLetterUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-bold text-brand-700 hover:bg-brand-50"
+                          className="inline-flex items-center gap-1.5 rounded-full border-2 border-stage-950 bg-white px-3 py-1.5 font-extrabold text-brand-700 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-50 hover:shadow-[3px_3px_0px_#090514]"
                         >
                           <FileText className="h-3.5 w-3.5" />
                           <span>Surat</span>
                           <ExternalLink className="h-3 w-3" />
                         </a>
                       ) : (
-                        <span className="text-slate-400">Demo</span>
+                        <span className="font-semibold text-slate-400">Demo</span>
                       )}
                     </td>
                     <td className="px-5 py-4">
@@ -162,12 +162,12 @@ export function AdminBookingsClient({
                     {canApprove && (
                       <td className="px-5 py-4 text-right">
                         {item.status === "pending" && (
-                          <div className="inline-flex items-center gap-1.5">
+                          <div className="inline-flex items-center gap-2">
                             <button
                               type="button"
                               disabled={busyId === item.id}
                               onClick={() => handleAction(item.id, "approve")}
-                              className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 font-extrabold text-white hover:bg-emerald-700 disabled:opacity-50"
+                              className="inline-flex items-center gap-1 rounded-full border-2 border-stage-950 bg-emerald-500 px-3.5 py-1.5 font-extrabold text-white transition-all hover:-translate-y-0.5 hover:bg-emerald-600 hover:shadow-[3px_3px_0px_#090514] disabled:opacity-50"
                             >
                               {busyId === item.id ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -180,7 +180,7 @@ export function AdminBookingsClient({
                               type="button"
                               disabled={busyId === item.id}
                               onClick={() => handleAction(item.id, "reject")}
-                              className="inline-flex items-center gap-1 rounded-xl bg-rose-600 px-3 py-1.5 font-extrabold text-white hover:bg-rose-700 disabled:opacity-50"
+                              className="inline-flex items-center gap-1 rounded-full border-2 border-stage-950 bg-rose-500 px-3.5 py-1.5 font-extrabold text-white transition-all hover:-translate-y-0.5 hover:bg-rose-600 hover:shadow-[3px_3px_0px_#090514] disabled:opacity-50"
                             >
                               <X className="h-3.5 w-3.5" />
                               <span>Tolak</span>

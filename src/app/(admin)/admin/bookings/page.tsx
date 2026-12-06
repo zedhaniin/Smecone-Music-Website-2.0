@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { getAdminBookings } from "@/lib/admin-data";
 import { hasPermission } from "@/lib/rbac";
 import { AdminBookingsClient } from "@/components/admin/AdminBookingsClient";
+import { KineticText } from "@/components/ui/KineticText";
 
 export const dynamic = "force-dynamic";
 
@@ -35,10 +36,10 @@ export default async function AdminBookingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
-          Persetujuan Booking Studio STM
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-stage-950">
+          <KineticText text="Persetujuan Booking Studio STM" />
         </h1>
-        <p className="mt-0.5 text-xs text-slate-500">
+        <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600">
           Periksa surat izin dan setujui jadwal latihan band tanpa bentrok.
         </p>
       </div>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Shield } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { getRbacMatrixData } from "@/lib/admin-data";
 import { hasPermission } from "@/lib/rbac";
 import { RbacMatrixClient } from "@/components/admin/RbacMatrixClient";
+import { KineticText } from "@/components/ui/KineticText";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +33,7 @@ export default async function AdminRolesPage({
 
   if (!selectedRole) {
     return (
-      <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-sm font-semibold text-slate-500">
+      <div className="rounded-3xl border-2 border-stage-950 bg-white p-10 text-center text-sm font-bold text-slate-600">
         Data role belum tersedia. Jalankan seeding database terlebih dahulu.
       </div>
     );
@@ -49,17 +49,16 @@ export default async function AdminRolesPage({
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-slate-900">
-            <Shield className="h-6 w-6 text-brand-600" />
-            <span>Manajemen Role & Hak Akses Pengurus</span>
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-stage-950">
+            <KineticText text="Manajemen Role & Hak Akses" />
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600">
             Atur izin fitur untuk setiap role pengurus Smecone Music secara
             fleksibel via tombol atau drag & drop.
           </p>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-xs font-extrabold text-amber-800">
+        <span className="inline-flex items-center gap-1.5 self-start rounded-full border-2 border-stage-950 bg-amber-100 px-3.5 py-1.5 text-xs font-extrabold text-amber-950">
           Akses Khusus: Ketua & Wakil
         </span>
       </div>

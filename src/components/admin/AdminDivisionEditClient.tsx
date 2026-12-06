@@ -62,17 +62,20 @@ export function AdminDivisionEditClient({
     }
   }
 
+  const inputCls =
+    "w-full rounded-2xl border-2 border-stage-950 bg-white px-4 py-2.5 text-xs font-semibold text-stage-950 transition-all focus:border-brand-600 focus:shadow-[4px_4px_0px_#6d28d9] focus:outline-none";
+
   return (
     <form
       onSubmit={handleSave}
-      className="max-w-3xl space-y-5 rounded-3xl border border-slate-200/70 bg-white p-6 sm:p-8 shadow-sm"
+      className="max-w-3xl space-y-5 rounded-3xl border-2 border-stage-950 bg-white p-6 sm:p-8"
     >
       {feedback && (
         <div
-          className={`rounded-2xl border px-4 py-3 text-xs font-bold ${
+          className={`rounded-2xl border-2 border-stage-950 px-4 py-3 text-xs font-bold ${
             feedback.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-rose-200 bg-rose-50 text-rose-800"
+              ? "bg-emerald-50 text-emerald-900"
+              : "bg-rose-50 text-rose-900"
           }`}
         >
           {feedback.text}
@@ -80,7 +83,7 @@ export function AdminDivisionEditClient({
       )}
 
       {division.coverImageUrl && (
-        <div className="relative aspect-[16/7] w-full overflow-hidden rounded-2xl bg-slate-100">
+        <div className="relative aspect-[16/7] w-full overflow-hidden rounded-2xl border-2 border-stage-950 bg-slate-100">
           <Image
             src={division.coverImageUrl}
             alt={division.name}
@@ -91,7 +94,7 @@ export function AdminDivisionEditClient({
       )}
 
       <div>
-        <label className="mb-1.5 block text-xs font-bold uppercase text-slate-700">
+        <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-stage-950">
           Nama Divisi *
         </label>
         <input
@@ -99,19 +102,19 @@ export function AdminDivisionEditClient({
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-800"
+          className={inputCls}
         />
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-bold uppercase text-slate-700">
+        <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-stage-950">
           Deskripsi Divisi
         </label>
         <textarea
           rows={3}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-800"
+          className={inputCls}
         />
       </div>
 
@@ -124,11 +127,11 @@ export function AdminDivisionEditClient({
         onChange={setCover}
       />
 
-      <div className="flex justify-end border-t border-slate-100 pt-4">
+      <div className="flex justify-end border-t-2 border-slate-100 pt-4">
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-6 py-3 text-xs font-extrabold text-white shadow-md hover:bg-brand-700 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-full border-2 border-stage-950 bg-brand-600 px-6 py-3 text-xs font-extrabold text-white transition-all hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#090514] disabled:opacity-60"
         >
           {saving ? (
             <Loader2 className="h-4 w-4 animate-spin" />

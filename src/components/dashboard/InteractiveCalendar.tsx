@@ -2,7 +2,14 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, Clock, List, Plus } from "lucide-react";
+import {
+  Calendar as CalendarIcon,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  List,
+  Plus,
+} from "lucide-react";
 
 export interface CalendarEventItem {
   id: string;
@@ -115,18 +122,18 @@ export function InteractiveCalendar({
             type="button"
             onClick={prevMonth}
             aria-label="Bulan sebelumnya"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+            className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-stage-950 bg-white text-stage-950 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-50 hover:shadow-[3px_3px_0px_#090514]"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <span className="min-w-[145px] text-center text-sm font-extrabold text-slate-900">
+          <span className="font-display min-w-[155px] text-center text-base font-extrabold text-stage-950">
             {MONTH_NAMES[month]} {year}
           </span>
           <button
             type="button"
             onClick={nextMonth}
             aria-label="Bulan berikutnya"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+            className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-stage-950 bg-white text-stage-950 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-50 hover:shadow-[3px_3px_0px_#090514]"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -138,20 +145,20 @@ export function InteractiveCalendar({
               setMonth(d.getMonth());
               setSelectedDay(todayStr);
             }}
-            className="ml-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
+            className="ml-1 rounded-full border-2 border-stage-950 bg-brand-50 px-3.5 py-1.5 text-xs font-extrabold text-brand-700 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-600 hover:text-white hover:shadow-[3px_3px_0px_#090514]"
           >
             Hari Ini
           </button>
         </div>
 
-        <div className="flex items-center gap-1.5 rounded-xl bg-slate-100 p-1 self-start sm:self-auto">
+        <div className="flex items-center gap-1 rounded-full border-2 border-stage-950 bg-white p-1 self-start sm:self-auto">
           <button
             type="button"
             onClick={() => setViewMode("month")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
               viewMode === "month"
-                ? "bg-brand-950 text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-stage-950 text-white"
+                : "text-slate-600 hover:text-stage-950"
             }`}
           >
             <CalendarIcon className="h-3.5 w-3.5" />
@@ -160,10 +167,10 @@ export function InteractiveCalendar({
           <button
             type="button"
             onClick={() => setViewMode("agenda")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
               viewMode === "agenda"
-                ? "bg-brand-950 text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-stage-950 text-white"
+                : "text-slate-600 hover:text-stage-950"
             }`}
           >
             <List className="h-3.5 w-3.5" />
@@ -175,25 +182,25 @@ export function InteractiveCalendar({
       {viewMode === "month" ? (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Month Grid */}
-          <div className="lg:col-span-8 overflow-hidden rounded-2xl border border-slate-200/80 bg-white">
-            <div className="grid grid-cols-7 border-b border-slate-100 bg-slate-50/80">
+          <div className="lg:col-span-8 overflow-hidden rounded-3xl border-2 border-stage-950 bg-white">
+            <div className="grid grid-cols-7 border-b-2 border-stage-950 bg-brand-50">
               {DAY_NAMES.map((dayName) => (
                 <div
                   key={dayName}
-                  className="py-2.5 text-center text-[11px] font-extrabold uppercase tracking-wider text-slate-500"
+                  className="py-2.5 text-center font-mono text-[11px] font-extrabold uppercase tracking-wider text-stage-950"
                 >
                   {dayName}
                 </div>
               ))}
             </div>
 
-            <div className="grid grid-cols-7 divide-x divide-y divide-slate-100">
+            <div className="grid grid-cols-7 divide-x divide-y divide-slate-200">
               {cells.map((cell, idx) => {
                 if (!cell) {
                   return (
                     <div
                       key={`empty-${idx}`}
-                      className="min-h-[76px] sm:min-h-[92px] bg-slate-50/40"
+                      className="min-h-[76px] sm:min-h-[92px] bg-slate-50/70"
                     />
                   );
                 }
@@ -209,17 +216,17 @@ export function InteractiveCalendar({
                     onClick={() => setSelectedDay(cell.dateStr)}
                     className={`flex min-h-[76px] sm:min-h-[92px] flex-col items-start justify-between p-1.5 sm:p-2 text-left transition ${
                       isSelected
-                        ? "bg-brand-50/90 ring-2 ring-inset ring-brand-500"
+                        ? "bg-brand-50 ring-2 ring-inset ring-brand-600"
                         : "hover:bg-slate-50"
                     }`}
                   >
                     <span
                       className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-extrabold ${
                         isToday
-                          ? "bg-brand-600 text-white"
+                          ? "border-2 border-stage-950 bg-brand-600 text-white"
                           : isSelected
-                          ? "text-brand-800"
-                          : "text-slate-700"
+                          ? "bg-stage-950 text-white"
+                          : "text-stage-950"
                       }`}
                     >
                       {cell.day}
@@ -231,8 +238,8 @@ export function InteractiveCalendar({
                           key={ev.id}
                           className={`truncate rounded-md px-1.5 py-0.5 text-[10px] font-bold text-white ${
                             ev.type === "studio"
-                              ? "bg-[#6C5CE7]"
-                              : "bg-emerald-500"
+                              ? "bg-brand-600"
+                              : "bg-emerald-600"
                           }`}
                         >
                           {ev.title}
@@ -251,31 +258,29 @@ export function InteractiveCalendar({
           </div>
 
           {/* Selected Day Panel */}
-          <div className="lg:col-span-4 flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-slate-50/60 p-5">
+          <div className="lg:col-span-4 flex flex-col justify-between rounded-3xl border-2 border-stage-950 bg-white p-5">
             <div>
-              <div className="flex items-center justify-between border-b border-slate-200/70 pb-3">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Detail Tanggal
-                  </p>
-                  <h4 className="text-sm font-extrabold text-slate-900">
-                    {new Intl.DateTimeFormat("id-ID", {
-                      weekday: "long",
-                      day: "2-digit",
-                      month: "long",
-                      year: "numeric",
-                    }).format(new Date(`${selectedDay}T00:00:00`))}
-                  </h4>
-                </div>
+              <div className="border-b-2 border-slate-100 pb-3">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-brand-600">
+                  Detail Tanggal
+                </p>
+                <h4 className="font-display mt-0.5 text-base font-extrabold text-stage-950">
+                  {new Intl.DateTimeFormat("id-ID", {
+                    weekday: "long",
+                    day: "2-digit",
+                    month: "long",
+                    year: "numeric",
+                  }).format(new Date(`${selectedDay}T00:00:00`))}
+                </h4>
               </div>
 
               <div className="mt-4 space-y-2.5">
                 {selectedEvents.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-5 text-center">
-                    <p className="text-xs font-bold text-slate-600">
+                  <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-center">
+                    <p className="text-xs font-extrabold text-stage-950">
                       Studio & alat tersedia sepanjang hari!
                     </p>
-                    <p className="mt-1 text-[11px] text-slate-400">
+                    <p className="mt-1 text-[11px] font-medium text-slate-500">
                       Belum ada jadwal disetujui pada tanggal ini.
                     </p>
                   </div>
@@ -283,23 +288,23 @@ export function InteractiveCalendar({
                   selectedEvents.map((ev) => (
                     <div
                       key={ev.id}
-                      className="rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-2xs"
+                      className="rounded-2xl border-2 border-stage-950 bg-white p-3.5 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#6d28d9]"
                     >
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${
+                        className={`inline-flex rounded-full border border-stage-950 px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${
                           ev.type === "studio"
-                            ? "bg-brand-50 text-brand-700"
-                            : "bg-emerald-50 text-emerald-700"
+                            ? "bg-brand-50 text-brand-800"
+                            : "bg-emerald-50 text-emerald-800"
                         }`}
                       >
                         {ev.type === "studio" ? "Studio STM" : "Pinjam Alat"}
                       </span>
-                      <p className="mt-1.5 text-xs font-extrabold text-slate-900">
+                      <p className="mt-1.5 text-xs font-extrabold text-stage-950">
                         {ev.title}
                       </p>
                       {ev.type === "studio" && (
                         <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-slate-500">
-                          <Clock className="h-3 w-3" />
+                          <Clock className="h-3 w-3 text-brand-600" />
                           <span>
                             {new Intl.DateTimeFormat("id-ID", {
                               hour: "2-digit",
@@ -321,7 +326,7 @@ export function InteractiveCalendar({
 
             <Link
               href={`/dashboard/bookings/new?date=${selectedDay}`}
-              className="mt-5 inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-4 py-3 text-xs font-extrabold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700"
+              className="mt-5 inline-flex items-center justify-center gap-2 rounded-full border-2 border-stage-950 bg-brand-600 px-4 py-3 text-xs font-extrabold text-white transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#090514]"
             >
               <Plus className="h-4 w-4" />
               <span>Booking Studio Tanggal Ini</span>
@@ -331,26 +336,26 @@ export function InteractiveCalendar({
       ) : (
         <div className="space-y-3">
           {events.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-10 text-center text-xs font-semibold text-slate-500">
+            <div className="rounded-3xl border-2 border-dashed border-slate-300 bg-white p-10 text-center text-xs font-bold text-slate-500">
               Belum ada jadwal Studio STM atau peminjaman alat yang disetujui.
             </div>
           ) : (
             events.map((ev) => (
               <div
                 key={ev.id}
-                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-2xl border border-slate-200/80 bg-white p-4"
+                className="flex flex-col gap-2 rounded-2xl border-2 border-stage-950 bg-white p-4 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#090514] sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-center gap-3">
                   <span
-                    className={`h-3 w-3 shrink-0 rounded-full ${
-                      ev.type === "studio" ? "bg-[#6C5CE7]" : "bg-emerald-500"
+                    className={`h-3 w-3 shrink-0 rounded-full border border-stage-950 ${
+                      ev.type === "studio" ? "bg-brand-600" : "bg-emerald-500"
                     }`}
                   />
-                  <p className="text-xs sm:text-sm font-extrabold text-slate-900">
+                  <p className="text-xs sm:text-sm font-extrabold text-stage-950">
                     {ev.title}
                   </p>
                 </div>
-                <span className="font-mono text-xs font-semibold text-slate-500">
+                <span className="font-mono text-xs font-bold text-slate-600">
                   {new Intl.DateTimeFormat("id-ID", {
                     day: "2-digit",
                     month: "short",

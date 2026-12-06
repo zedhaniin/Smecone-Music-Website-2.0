@@ -130,14 +130,14 @@ export function CloudinaryDropzone({
 
   return (
     <div>
-      <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-700">
+      <label className="mb-2 block font-mono text-[11px] font-bold uppercase tracking-wider text-stage-950">
         {label}
       </label>
 
       {value ? (
-        <div className="flex items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+        <div className="flex items-center justify-between gap-4 rounded-2xl border-2 border-stage-950 bg-emerald-50 p-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-stage-950 bg-white text-emerald-700">
               {value.format === "pdf" ? (
                 <FileText className="h-5 w-5" />
               ) : (
@@ -146,23 +146,23 @@ export function CloudinaryDropzone({
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                <p className="truncate text-xs font-extrabold text-slate-900">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
+                <p className="truncate text-xs font-extrabold text-stage-950">
                   {value.originalName}
                 </p>
               </div>
-              <p className="mt-0.5 text-[11px] font-semibold text-emerald-700 uppercase">
+              <p className="mt-0.5 text-[11px] font-bold uppercase text-emerald-800">
                 Terunggah di Cloudinary ({value.format})
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={value.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-full border-2 border-stage-950 bg-white px-3 py-1.5 text-xs font-extrabold text-stage-950 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#090514]"
             >
               <span>Lihat</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -171,7 +171,7 @@ export function CloudinaryDropzone({
               type="button"
               onClick={() => onChange(null)}
               aria-label="Hapus berkas"
-              className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100 text-rose-600 hover:bg-rose-200"
+              className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-stage-950 bg-rose-100 text-rose-700 transition hover:bg-rose-500 hover:text-white"
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -191,10 +191,10 @@ export function CloudinaryDropzone({
             if (file) void processFile(file);
           }}
           onClick={() => !uploading && inputRef.current?.click()}
-          className={`cursor-pointer rounded-2xl border-2 border-dashed p-6 text-center transition ${
+          className={`cursor-pointer rounded-2xl border-2 border-dashed p-6 text-center transition-all ${
             dragging
-              ? "border-brand-500 bg-brand-50/80"
-              : "border-slate-200 bg-slate-50/70 hover:border-brand-400 hover:bg-brand-50/30"
+              ? "border-brand-600 bg-brand-50 shadow-[4px_4px_0px_#6d28d9]"
+              : "border-stage-950 bg-slate-50 hover:border-brand-600 hover:bg-brand-50/40"
           }`}
         >
           <input
@@ -212,23 +212,23 @@ export function CloudinaryDropzone({
           {uploading ? (
             <div className="mx-auto max-w-xs space-y-2.5">
               <Loader2 className="mx-auto h-8 w-8 animate-spin text-brand-600" />
-              <p className="text-xs font-bold text-slate-700">
+              <p className="text-xs font-extrabold text-stage-950">
                 Mengunggah ke Cloudinary... {progress}%
               </p>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+              <div className="h-2.5 w-full overflow-hidden rounded-full border border-stage-950 bg-white">
                 <div
-                  className="h-full rounded-full bg-brand-600 transition-all"
+                  className="h-full bg-brand-600 transition-all"
                   style={{ width: `${progress}%` }}
                 />
               </div>
             </div>
           ) : (
             <div>
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-100 text-brand-700">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-stage-950 bg-brand-50 text-brand-700">
                 <UploadCloud className="h-6 w-6" />
               </div>
-              <p className="mt-3 text-xs font-bold text-slate-700">{hint}</p>
-              <p className="mt-1 text-[11px] text-slate-400">
+              <p className="mt-3 text-xs font-extrabold text-stage-950">{hint}</p>
+              <p className="mt-1 text-[11px] font-medium text-slate-500">
                 {allowPdf
                   ? `Format: PDF, JPG, PNG, WEBP • Maksimal ${maxSizeMb} MB`
                   : `Format: JPG, PNG, WEBP • Maksimal ${maxSizeMb} MB`}
@@ -239,7 +239,7 @@ export function CloudinaryDropzone({
       )}
 
       {error && (
-        <p className="mt-2 text-xs font-semibold text-rose-600">{error}</p>
+        <p className="mt-2 text-xs font-bold text-rose-600">{error}</p>
       )}
     </div>
   );

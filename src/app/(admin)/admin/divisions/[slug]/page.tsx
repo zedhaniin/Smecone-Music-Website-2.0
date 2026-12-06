@@ -8,6 +8,7 @@ import { divisions } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 import { hasPermission } from "@/lib/rbac";
 import { AdminDivisionEditClient } from "@/components/admin/AdminDivisionEditClient";
+import { KineticText } from "@/components/ui/KineticText";
 
 export const dynamic = "force-dynamic";
 
@@ -40,13 +41,13 @@ export default async function AdminDivisionEditPage({
       <div>
         <Link
           href="/admin/members"
-          className="mb-2 inline-flex items-center gap-2 text-xs font-bold text-brand-600 hover:text-brand-700"
+          className="mb-3 inline-flex items-center gap-2 rounded-full border-2 border-stage-950 bg-white px-4 py-1.5 text-xs font-extrabold text-stage-950 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-50 hover:shadow-[3px_3px_0px_#090514]"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-3.5 w-3.5" />
           <span>Kembali ke Struktur Pengurus</span>
         </Link>
-        <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
-          Kelola Divisi: {division.name}
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-stage-950">
+          <KineticText text={`Kelola Divisi: ${division.name}`} />
         </h1>
       </div>
 

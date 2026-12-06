@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { getAdminBorrowings } from "@/lib/admin-data";
 import { hasPermission } from "@/lib/rbac";
 import { AdminBorrowingsClient } from "@/components/admin/AdminBorrowingsClient";
+import { KineticText } from "@/components/ui/KineticText";
 
 export const dynamic = "force-dynamic";
 
@@ -33,10 +34,10 @@ export default async function AdminBorrowingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
-          Persetujuan Peminjaman Alat Musik
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-stage-950">
+          <KineticText text="Persetujuan Peminjaman Alat Musik" />
         </h1>
-        <p className="mt-0.5 text-xs text-slate-500">
+        <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600">
           Verifikasi surat izin peminjaman dan catat pengembalian fisik
           instrumen.
         </p>

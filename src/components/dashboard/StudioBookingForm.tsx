@@ -10,6 +10,7 @@ import {
   Send,
 } from "lucide-react";
 import { CloudinaryDropzone, UploadedAsset } from "./CloudinaryDropzone";
+import { fireCelebrationSideCannons } from "@/components/ui/Confetti";
 
 export interface ApprovedSlot {
   id: number;
@@ -39,6 +40,7 @@ export function StudioBookingForm({
   const [purpose, setPurpose] = useState("");
   const [letter, setLetter] = useState<UploadedAsset | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const slotsOnDate = useMemo(() => {
@@ -120,19 +122,26 @@ export function StudioBookingForm({
         return;
       }
 
-      router.push("/dashboard/bookings");
-      router.refresh();
+      setSubmitted(true);
+      fireCelebrationSideCannons();
+      setTimeout(() => {
+        router.push("/dashboard/bookings");
+        router.refresh();
+      }, 650);
     } catch {
       setError("Gagal terhubung ke server.");
       setSubmitting(false);
     }
   }
 
+  const inputCls =
+    "w-full rounded-2xl border-2 border-stage-950 bg-white px-4 py-3 text-xs font-semibold text-stage-950 transition-all focus:border-brand-600 focus:shadow-[4px_4px_0px_#6d28d9] focus:outline-none";
+
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-800">
-          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 rounded-2xl border-2 border-stage-950 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-900">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
@@ -140,7 +149,7 @@ export function StudioBookingForm({
       {/* Date & Quick Presets */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+          <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-stage-950">
             Tanggal Latihan
           </label>
           <input
@@ -148,11 +157,11 @@ export function StudioBookingForm({
             required
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none"
+            className={inputCls}
           />
 
           <div className="mt-4 space-y-2">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
               Pilih Slot Cepat
             </p>
             {PRESET_SLOTS.map((preset) => (
@@ -163,10 +172,10 @@ export function StudioBookingForm({
                   setStartClock(preset.start);
                   setEndClock(preset.end);
                 }}
-                className={`block w-full rounded-xl border px-3 py-2 text-left text-xs font-bold transition ${
+                className={`block w-full rounded-2xl border-2 px-3.5 py-2.5 text-left text-xs font-extrabold transition-all ${
                   startClock === preset.start && endClock === preset.end
-                    ? "border-brand-500 bg-brand-50 text-brand-800"
-                    : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    ? "border-brand-600 bg-brand-50 text-brand-800 shadow-[3px_3px_0px_#6d28d9]"
+                    : "border-stage-950 bg-white text-stage-950 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-slate-50 hover:shadow-[3px_3px_0px_#090514]"
                 }`}
               >
                 {preset.label}
@@ -176,10 +185,10 @@ export function StudioBookingForm({
         </div>
 
         {/* Time Pickers + Live Timeline */}
-        <div className="lg:col-span-8 space-y-4">
+        <div className="space-y-4 lg:col-span-8">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+              <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-stage-950">
                 Jam Mulai
               </label>
               <input
@@ -187,11 +196,11 @@ export function StudioBookingForm({
                 required
                 value={startClock}
                 onChange={(e) => setStartClock(e.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none"
+                className={inputCls}
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+              <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-stage-950">
                 Jam Selesai
               </label>
               <input
@@ -199,19 +208,19 @@ export function StudioBookingForm({
                 required
                 value={endClock}
                 onChange={(e) => setEndClock(e.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none"
+                className={inputCls}
               />
             </div>
           </div>
 
           {/* Live Conflict Banner */}
           {invalidTimeRange ? (
-            <div className="flex items-center gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-800">
+            <div className="flex items-center gap-2 rounded-2xl border-2 border-stage-950 bg-amber-50 px-4 py-3 text-xs font-extrabold text-amber-900">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>Jam selesai harus lebih lambat daripada jam mulai.</span>
             </div>
           ) : conflictSlot ? (
-            <div className="flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-800">
+            <div className="flex items-center gap-2 rounded-2xl border-2 border-stage-950 bg-rose-50 px-4 py-3 text-xs font-extrabold text-rose-900">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>
                 Bentrok dengan jadwal: {conflictSlot.purpose} (
@@ -219,15 +228,15 @@ export function StudioBookingForm({
               </span>
             </div>
           ) : (
-            <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-bold text-emerald-800">
+            <div className="flex items-center gap-2 rounded-2xl border-2 border-stage-950 bg-emerald-50 px-4 py-3 text-xs font-extrabold text-emerald-900">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>Slot waktu tersedia! Tidak ada bentrok jadwal.</span>
             </div>
           )}
 
           {/* Occupied Slots on Selected Date */}
-          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
-            <p className="mb-2.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+          <div className="rounded-2xl border-2 border-stage-950 bg-slate-50 p-4">
+            <p className="mb-2.5 font-mono text-[11px] font-extrabold uppercase tracking-wider text-stage-950">
               Jadwal Terisi pada{" "}
               {new Intl.DateTimeFormat("id-ID", {
                 day: "2-digit",
@@ -236,7 +245,7 @@ export function StudioBookingForm({
               }).format(new Date(`${date}T00:00:00`))}
             </p>
             {slotsOnDate.length === 0 ? (
-              <p className="text-xs font-medium text-slate-500">
+              <p className="text-xs font-semibold text-slate-600">
                 Belum ada booking disetujui pada tanggal ini. Studio kosong seharian.
               </p>
             ) : (
@@ -244,9 +253,9 @@ export function StudioBookingForm({
                 {slotsOnDate.map((slot) => (
                   <div
                     key={slot.id}
-                    className="flex items-center justify-between rounded-xl border border-brand-200/70 bg-white px-3.5 py-2 text-xs"
+                    className="flex items-center justify-between rounded-xl border-2 border-stage-950 bg-white px-3.5 py-2.5 text-xs"
                   >
-                    <span className="font-bold text-slate-800">
+                    <span className="font-extrabold text-stage-950">
                       {slot.purpose} ({slot.userName})
                     </span>
                     <span className="inline-flex items-center gap-1 font-mono font-bold text-brand-700">
@@ -271,7 +280,7 @@ export function StudioBookingForm({
 
       {/* Purpose */}
       <div>
-        <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+        <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-stage-950">
           Keperluan & Agenda Latihan
         </label>
         <textarea
@@ -280,7 +289,7 @@ export function StudioBookingForm({
           value={purpose}
           onChange={(e) => setPurpose(e.target.value)}
           placeholder="Contoh: Latihan band rutin persiapan event festival musik sekolah Smecone"
-          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none"
+          className={inputCls}
         />
       </div>
 
@@ -292,13 +301,18 @@ export function StudioBookingForm({
         onChange={setLetter}
       />
 
-      <div className="flex justify-end border-t border-slate-100 pt-5">
+      <div className="flex justify-end border-t-2 border-slate-100 pt-5">
         <button
           type="submit"
-          disabled={submitting || invalidTimeRange || Boolean(conflictSlot)}
-          className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-6 py-3.5 text-xs font-extrabold text-white shadow-lg shadow-brand-600/25 transition hover:bg-brand-700 disabled:opacity-60"
+          disabled={submitting || submitted || invalidTimeRange || Boolean(conflictSlot)}
+          className="inline-flex items-center gap-2 rounded-full border-2 border-stage-950 bg-brand-600 px-7 py-3.5 text-xs font-extrabold text-white transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#090514] disabled:opacity-60"
         >
-          {submitting ? (
+          {submitted ? (
+            <>
+              <CheckCircle2 className="h-4 w-4" />
+              <span>Booking Terkirim!</span>
+            </>
+          ) : submitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
               <span>Mengirim Booking...</span>

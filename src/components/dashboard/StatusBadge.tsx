@@ -6,25 +6,25 @@ export function StatusBadge({
   switch (status) {
     case "approved":
       return (
-        <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-700">
+        <span className="inline-flex items-center rounded-full border-2 border-stage-950 bg-emerald-100 px-3 py-0.5 text-[11px] font-extrabold text-emerald-900">
           Disetujui
         </span>
       );
     case "returned":
       return (
-        <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-extrabold text-blue-700">
+        <span className="inline-flex items-center rounded-full border-2 border-stage-950 bg-sky-100 px-3 py-0.5 text-[11px] font-extrabold text-sky-900">
           Dikembalikan
         </span>
       );
     case "rejected":
       return (
-        <span className="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-700">
+        <span className="inline-flex items-center rounded-full border-2 border-stage-950 bg-rose-100 px-3 py-0.5 text-[11px] font-extrabold text-rose-900">
           Ditolak
         </span>
       );
     default:
       return (
-        <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-700">
+        <span className="inline-flex items-center rounded-full border-2 border-stage-950 bg-amber-100 px-3 py-0.5 text-[11px] font-extrabold text-amber-900">
           Menunggu
         </span>
       );

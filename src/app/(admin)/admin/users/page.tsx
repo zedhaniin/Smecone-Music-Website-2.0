@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { getAdminUsersWithCounts } from "@/lib/admin-data";
 import { getRoleLabel, hasPermission } from "@/lib/rbac";
 import { AdminUsersClient } from "@/components/admin/AdminUsersClient";
+import { KineticText } from "@/components/ui/KineticText";
 
 export const dynamic = "force-dynamic";
 
@@ -20,10 +21,10 @@ export default async function AdminUsersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
-          Manajemen Akun Pengguna & Verifikasi Siswa
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-stage-950">
+          <KineticText text="Manajemen Akun Pengguna" />
         </h1>
-        <p className="mt-0.5 text-xs text-slate-500">
+        <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600">
           Verifikasi identitas anggota SMKN 1 Purwokerto, atur role pengurus,
           atau hubungi langsung via WhatsApp.
         </p>

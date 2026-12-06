@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Plus } from "lucide-react";
 import { getInstrumentsWithAvailability } from "@/lib/member-data";
 import { InstrumentCatalogClient } from "@/components/dashboard/InstrumentCatalogClient";
+import { KineticText } from "@/components/ui/KineticText";
+import { InteractiveHoverButton } from "@/components/ui/InteractiveHoverButton";
 
 export const dynamic = "force-dynamic";
 
@@ -17,22 +17,22 @@ export default async function MemberInstrumentsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
-            Katalog Inventaris Alat Musik
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-stage-950">
+            <KineticText text="Katalog Inventaris Alat Musik" />
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600">
             Cek ketersediaan stok alat musik Smecone Music sebelum mengajukan
             peminjaman.
           </p>
         </div>
 
-        <Link
+        <InteractiveHoverButton
           href="/dashboard/borrowings/new"
-          className="inline-flex items-center gap-2 self-start rounded-2xl bg-brand-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700"
+          variant="primary"
+          className="self-start rounded-full px-5 py-2.5 text-xs"
         >
-          <Plus className="h-4 w-4" />
-          <span>Ajukan Peminjaman</span>
-        </Link>
+          Ajukan Peminjaman
+        </InteractiveHoverButton>
       </div>
 
       <InstrumentCatalogClient instruments={instruments} />

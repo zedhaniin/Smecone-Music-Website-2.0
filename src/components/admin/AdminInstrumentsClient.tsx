@@ -8,6 +8,7 @@ import {
   CloudinaryDropzone,
   UploadedAsset,
 } from "@/components/dashboard/CloudinaryDropzone";
+import { KineticText } from "@/components/ui/KineticText";
 
 export interface AdminInstrumentRow {
   id: number;
@@ -127,14 +128,17 @@ export function AdminInstrumentsClient({
     }
   }
 
+  const inputCls =
+    "w-full rounded-2xl border-2 border-stage-950 bg-white px-4 py-2.5 text-xs font-semibold text-stage-950 transition-all focus:border-brand-600 focus:shadow-[4px_4px_0px_#6d28d9] focus:outline-none";
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
-            Master Inventaris Alat Musik
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-stage-950">
+            <KineticText text="Master Inventaris Alat Musik" />
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600">
             Kelola daftar instrumen inventaris sekolah, stok unit, dan foto di
             Cloudinary.
           </p>
@@ -143,7 +147,7 @@ export function AdminInstrumentsClient({
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center gap-2 self-start rounded-2xl bg-brand-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-md shadow-brand-600/25 hover:bg-brand-700"
+            className="inline-flex items-center gap-2 self-start rounded-full border-2 border-stage-950 bg-brand-600 px-5 py-2.5 text-xs font-extrabold text-white transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#090514]"
           >
             <Plus className="h-4 w-4" />
             <span>Tambah Alat Musik</span>
@@ -153,10 +157,10 @@ export function AdminInstrumentsClient({
 
       {feedback && (
         <div
-          className={`rounded-2xl border px-4 py-3 text-xs font-bold ${
+          className={`rounded-2xl border-2 border-stage-950 px-4 py-3 text-xs font-bold ${
             feedback.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-rose-200 bg-rose-50 text-rose-800"
+              ? "bg-emerald-50 text-emerald-900"
+              : "bg-rose-50 text-rose-900"
           }`}
         >
           {feedback.text}
@@ -167,50 +171,50 @@ export function AdminInstrumentsClient({
         {rows.map((item) => (
           <div
             key={item.id}
-            className="flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm"
+            className="group flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-stage-950 bg-white transition-all duration-300 hover:-translate-x-0.5 hover:-translate-y-1.5 hover:shadow-[6px_6px_0px_#6d28d9]"
           >
             <div>
-              <div className="relative aspect-[4/3] w-full bg-slate-100">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border-b-2 border-stage-950 bg-slate-100">
                 {item.imageUrl ? (
                   <Image
                     src={item.imageUrl}
                     alt={item.name}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center text-brand-300">
+                  <div className="flex h-full w-full items-center justify-center bg-brand-50 text-brand-400">
                     <Music className="h-12 w-12" />
                   </div>
                 )}
                 <span
-                  className={`absolute top-3 right-3 rounded-full px-3 py-1 text-[10px] font-extrabold ${
+                  className={`absolute top-3 right-3 rounded-full border-2 border-stage-950 px-3 py-1 text-[10px] font-extrabold ${
                     item.isAvailable
-                      ? "bg-emerald-950/80 text-emerald-300"
-                      : "bg-rose-950/80 text-rose-300"
+                      ? "bg-emerald-100 text-emerald-900"
+                      : "bg-rose-100 text-rose-900"
                   }`}
                 >
                   {item.isAvailable ? `Tersedia • ${item.quantity} unit` : "Nonaktif"}
                 </span>
               </div>
               <div className="p-5">
-                <h3 className="text-base font-extrabold text-slate-900">
+                <h3 className="font-display text-lg font-extrabold text-stage-950">
                   {item.name}
                 </h3>
-                <p className="mt-1.5 whitespace-pre-line text-xs text-slate-500">
+                <p className="mt-1.5 whitespace-pre-line text-xs font-medium text-slate-600">
                   {item.description || "Tidak ada deskripsi kondisi."}
                 </p>
               </div>
             </div>
 
             {(canEdit || canDelete) && (
-              <div className="flex items-center justify-end gap-2 border-t border-slate-100 p-4">
+              <div className="flex items-center justify-end gap-2 border-t-2 border-slate-100 p-4">
                 {canEdit && (
                   <button
                     type="button"
                     onClick={() => openEdit(item)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-700"
+                    className="inline-flex items-center gap-1.5 rounded-full border-2 border-stage-950 bg-white px-3.5 py-1.5 text-xs font-extrabold text-stage-950 transition-all hover:-translate-y-0.5 hover:bg-brand-50 hover:text-brand-700 hover:shadow-[3px_3px_0px_#090514]"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                     <span>Edit</span>
@@ -220,7 +224,7 @@ export function AdminInstrumentsClient({
                   <button
                     type="button"
                     onClick={() => handleDelete(item)}
-                    className="inline-flex items-center gap-1 rounded-xl bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-100"
+                    className="inline-flex items-center gap-1.5 rounded-full border-2 border-stage-950 bg-rose-50 px-3.5 py-1.5 text-xs font-extrabold text-rose-700 transition-all hover:-translate-y-0.5 hover:bg-rose-500 hover:text-white hover:shadow-[3px_3px_0px_#090514]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>Hapus</span>
@@ -236,20 +240,20 @@ export function AdminInstrumentsClient({
       {modalOpen && (
         <div
           onClick={() => setModalOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-stage-950/60 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl"
+            className="w-full max-w-lg rounded-3xl border-2 border-stage-950 bg-white p-6 shadow-[8px_8px_0px_#090514]"
           >
-            <div className="mb-5 flex items-center justify-between border-b border-slate-100 pb-4">
-              <h3 className="text-base font-extrabold text-slate-900">
+            <div className="mb-5 flex items-center justify-between border-b-2 border-slate-100 pb-4">
+              <h3 className="font-display text-lg font-extrabold text-stage-950">
                 {editing ? "Edit Alat Musik" : "Tambah Alat Musik Baru"}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-xl bg-slate-100 p-2 text-slate-500"
+                className="rounded-xl border-2 border-stage-950 bg-white p-1.5 text-stage-950 hover:bg-brand-50"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -257,7 +261,7 @@ export function AdminInstrumentsClient({
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase text-slate-700">
+                <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-stage-950">
                   Nama Alat Musik *
                 </label>
                 <input
@@ -265,25 +269,25 @@ export function AdminInstrumentsClient({
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none"
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase text-slate-700">
+                <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-stage-950">
                   Deskripsi / Kondisi Fisik
                 </label>
                 <textarea
                   rows={3}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none"
+                  className={inputCls}
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="mb-1.5 block text-xs font-bold uppercase text-slate-700">
+                  <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase text-stage-950">
                     Jumlah Unit *
                   </label>
                   <input
@@ -292,18 +296,18 @@ export function AdminInstrumentsClient({
                     required
                     value={quantity}
                     onChange={(e) => setQuantity(Number(e.target.value))}
-                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-800 focus:border-brand-500 focus:bg-white focus:outline-none"
+                    className={inputCls}
                   />
                 </div>
-                <div className="flex items-end pb-2">
-                  <label className="flex items-center gap-2.5 cursor-pointer">
+                <div className="flex items-end pb-2.5">
+                  <label className="flex cursor-pointer items-center gap-2.5">
                     <input
                       type="checkbox"
                       checked={isAvailable}
                       onChange={(e) => setIsAvailable(e.target.checked)}
-                      className="h-4 w-4 rounded border-slate-300 text-brand-600"
+                      className="h-4 w-4 rounded border-2 border-stage-950 text-brand-600"
                     />
-                    <span className="text-xs font-bold text-slate-700">
+                    <span className="text-xs font-extrabold text-stage-950">
                       Tersedia untuk dipinjam
                     </span>
                   </label>
@@ -319,18 +323,18 @@ export function AdminInstrumentsClient({
                 onChange={setImage}
               />
 
-              <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
+              <div className="flex justify-end gap-3 border-t-2 border-slate-100 pt-4">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600"
+                  className="rounded-full border-2 border-stage-950 bg-white px-5 py-2 text-xs font-extrabold text-stage-950 transition hover:bg-slate-50"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2 text-xs font-extrabold text-white hover:bg-brand-700 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-stage-950 bg-brand-600 px-6 py-2 text-xs font-extrabold text-white transition-all hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#090514] disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>Simpan Alat</span>
