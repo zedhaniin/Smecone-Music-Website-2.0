@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getDivisionBySlug } from "@/lib/public-data";
+import { KineticText } from "@/components/ui/KineticText";
 
 export const dynamic = "force-dynamic";
 
@@ -35,17 +36,14 @@ export default async function StrukturDetailPage({
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-950 via-brand-900 to-stage-950 pt-32 pb-20 text-white sm:pt-36 sm:pb-24">
-        <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
-
+      <section className="relative overflow-hidden pt-32 pb-12 text-stage-950 sm:pt-36 sm:pb-16">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
             <Link
               href="/struktur"
-              className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-xs sm:text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/20"
+              className="group inline-flex items-center gap-2 rounded-xl border-2 border-stage-950 bg-white px-5 py-2.5 text-xs sm:text-sm font-extrabold text-stage-950 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-600 hover:text-white hover:shadow-[4px_4px_0px_#090514]"
             >
-              <ArrowLeft className="h-4 w-4 text-brand-300 transition-transform group-hover:-translate-x-1" />
+              <ArrowLeft className="h-4 w-4 text-brand-600 transition-transform group-hover:-translate-x-1 group-hover:text-white" />
               <span>Kembali ke Semua Divisi</span>
             </Link>
           </div>
@@ -56,36 +54,33 @@ export default async function StrukturDetailPage({
                 division.coverImageUrl ? "lg:col-span-7" : "lg:col-span-9"
               }
             >
-              <span className="inline-flex rounded-full border border-brand-400/30 bg-brand-500/20 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-brand-200">
-                {division.category}
-              </span>
-              <h1 className="mt-4 font-display text-3xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
-                {division.name}
+              <h1 className="font-display text-3xl font-black uppercase tracking-tight text-stage-950 sm:text-5xl">
+                <KineticText text={division.name} />
               </h1>
-              <p className="mt-3 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-slate-300">
+              <p className="mt-3 max-w-2xl text-sm sm:text-base font-semibold leading-relaxed text-slate-600">
                 {division.description}
               </p>
             </div>
 
             {division.coverImageUrl ? (
               <div className="flex justify-center lg:col-span-5 lg:justify-end">
-                <div className="relative aspect-[4/3] w-full max-w-sm overflow-hidden rounded-[2rem] border-4 border-white/20 bg-slate-900 shadow-2xl">
+                <div className="group relative aspect-[4/3] w-full max-w-sm overflow-hidden rounded-3xl border-2 border-stage-950 bg-white transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-1 hover:shadow-[8px_8px_0px_#6d28d9]">
                   <Image
                     src={division.coverImageUrl}
                     alt={division.name}
                     fill
                     priority
-                    className="object-cover"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
               </div>
             ) : (
               <div className="hidden lg:col-span-3 lg:flex lg:justify-end">
-                <div className="rounded-2xl border border-brand-800 bg-brand-900/80 px-6 py-4 text-center">
-                  <span className="block text-3xl font-extrabold text-white">
+                <div className="rounded-3xl border-2 border-stage-950 bg-brand-600 px-6 py-4 text-center transition-all hover:-translate-x-0.5 hover:-translate-y-1 hover:shadow-[6px_6px_0px_#090514]">
+                  <span className="block font-display text-3xl font-black text-white">
                     {members.length}
                   </span>
-                  <span className="mt-1 block text-xs font-extrabold uppercase tracking-wider text-brand-300">
+                  <span className="mt-1 block font-mono text-xs font-extrabold uppercase tracking-wider text-brand-100">
                     Total Anggota
                   </span>
                 </div>
@@ -95,35 +90,35 @@ export default async function StrukturDetailPage({
         </div>
       </section>
 
-      <section className="min-h-screen bg-slate-50/80 py-16 sm:py-24">
+      <section className="min-h-screen py-10 pb-20 sm:py-14 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {members.length > 0 ? (
-            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
               {members.map((member) => (
                 <div
                   key={member.id}
-                  className="group relative overflow-hidden rounded-2xl shadow-lg transition-all duration-300 hover:-translate-y-2.5 hover:shadow-2xl hover:shadow-brand-500/25"
+                  className="group flex flex-col overflow-hidden rounded-3xl border-2 border-stage-950 bg-white transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-1.5 hover:shadow-[7px_7px_0px_#6d28d9]"
                 >
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-brand-100">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden border-b-2 border-stage-950 bg-brand-100">
                     {member.imageUrl ? (
                       <Image
                         src={member.imageUrl}
                         alt={member.name}
                         fill
                         sizes="(max-width: 768px) 50vw, 20vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-110"
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-200 via-brand-100 to-brand-50 text-5xl font-extrabold text-brand-400">
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-200 via-brand-100 to-white font-display text-5xl font-black text-brand-600">
                         {member.name.charAt(0).toUpperCase()}
                       </div>
                     )}
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/95 via-brand-950/65 to-transparent px-4 pb-4 pt-12">
-                    <h3 className="line-clamp-1 text-sm font-extrabold tracking-tight text-white">
+                  <div className="bg-white p-4">
+                    <h3 className="line-clamp-1 font-display text-sm sm:text-base font-black tracking-tight text-stage-950 group-hover:text-brand-600 transition-colors">
                       {member.name}
                     </h3>
-                    <span className="mt-1 inline-block rounded-full bg-white/20 px-3 py-0.5 text-[11px] font-bold text-white/95 backdrop-blur-sm">
+                    <span className="mt-1.5 inline-block max-w-full truncate rounded-lg border border-stage-950 bg-brand-50 px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-brand-700">
                       {member.position}
                     </span>
                   </div>
@@ -131,8 +126,8 @@ export default async function StrukturDetailPage({
               ))}
             </div>
           ) : (
-            <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center text-slate-500">
-              <p className="text-sm font-semibold">
+            <div className="rounded-3xl border-2 border-stage-950 bg-white p-12 text-center text-slate-600 transition-all hover:-translate-y-1 hover:shadow-[6px_6px_0px_#090514]">
+              <p className="text-sm font-bold">
                 Belum ada anggota terdaftar di divisi {division.name}.
               </p>
             </div>

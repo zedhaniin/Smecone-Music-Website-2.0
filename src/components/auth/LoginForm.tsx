@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Eye, EyeOff, Loader2 } from "lucide-react";
+import { InteractiveHoverButton } from "@/components/ui/InteractiveHoverButton";
 
 export function LoginForm({ redirectPath }: { redirectPath?: string }) {
   const router = useRouter();
@@ -51,27 +52,27 @@ export function LoginForm({ redirectPath }: { redirectPath?: string }) {
 
   return (
     <div>
-      <div className="mb-8">
-        <h2 className="text-3xl font-extrabold tracking-tight text-gray-900">
-          Selamat Datang Kembali
+      <div className="mb-7">
+        <h2 className="font-display text-3xl font-black tracking-tight text-stage-950">
+          Login
         </h2>
-        <p className="mt-2 text-sm font-medium text-gray-500">
-          Silakan login ke akun Smecone Music Anda untuk melanjutkan.
+        <p className="mt-1.5 text-sm font-semibold text-slate-600">
+          Masuk ke akun Smecone Music kamu untuk melanjutkan.
         </p>
       </div>
 
       {error && (
-        <div className="mb-6 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3.5 text-sm font-semibold text-red-800">
+        <div className="mb-6 flex items-start gap-2.5 rounded-2xl border-2 border-red-700 bg-red-50 px-4 py-3 text-xs font-bold text-red-800 shadow-[3px_3px_0px_#991b1b]">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
           <label
             htmlFor="email"
-            className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700"
+            className="mb-1.5 block font-mono text-[11px] font-black uppercase tracking-wider text-stage-950"
           >
             Alamat Email
           </label>
@@ -84,14 +85,14 @@ export function LoginForm({ redirectPath }: { redirectPath?: string }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="contoh@email.com"
-            className="w-full rounded-2xl border border-gray-300 px-4 py-3.5 text-sm font-medium text-gray-900 transition-all duration-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none"
+            className="w-full rounded-2xl border-2 border-stage-950 bg-white px-4 py-3 text-sm font-bold text-stage-950 placeholder:text-slate-400 transition hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#090514] focus:-translate-y-0.5 focus:border-brand-600 focus:shadow-[4px_4px_0px_#6d28d9] focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="password"
-            className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-700"
+            className="mb-1.5 block font-mono text-[11px] font-black uppercase tracking-wider text-stage-950"
           >
             Password
           </label>
@@ -104,13 +105,13 @@ export function LoginForm({ redirectPath }: { redirectPath?: string }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-2xl border border-gray-300 px-4 py-3.5 pr-11 text-sm font-medium text-gray-900 transition-all duration-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none"
+              className="w-full rounded-2xl border-2 border-stage-950 bg-white px-4 py-3 pr-11 text-sm font-bold text-stage-950 placeholder:text-slate-400 transition hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#090514] focus:-translate-y-0.5 focus:border-brand-600 focus:shadow-[4px_4px_0px_#6d28d9] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label="Tampilkan password"
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-500 hover:bg-brand-50 hover:text-stage-950"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -121,30 +122,32 @@ export function LoginForm({ redirectPath }: { redirectPath?: string }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between">
-          <label className="flex items-center gap-2.5 cursor-pointer select-none">
+        <div className="mt-1 flex items-center justify-between">
+          <label className="flex items-center gap-2 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={remember}
               onChange={(e) => setRemember(e.target.checked)}
-              className="h-4 w-4 rounded-md border-gray-300 text-brand-600 focus:ring-brand-500"
+              className="h-4 w-4 rounded border-2 border-stage-950 accent-brand-600"
             />
-            <span className="text-sm font-medium text-gray-600">
+            <span className="text-xs font-bold text-slate-700">
               Ingat saya
             </span>
           </label>
           <Link
             href="/forgot-password"
-            className="text-xs font-bold text-brand-600 transition-colors hover:text-brand-700 hover:underline"
+            className="text-xs font-extrabold text-brand-600 hover:text-brand-700 hover:underline"
           >
             Lupa Password?
           </Link>
         </div>
 
-        <button
+        <InteractiveHoverButton
           type="submit"
           disabled={loading}
-          className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-brand-600/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/40 active:translate-y-0 disabled:opacity-60"
+          variant="primary"
+          className="mt-2 w-full"
+          showArrow={!loading}
         >
           {loading ? (
             <>
@@ -154,14 +157,14 @@ export function LoginForm({ redirectPath }: { redirectPath?: string }) {
           ) : (
             <span>Masuk ke Dasbor</span>
           )}
-        </button>
+        </InteractiveHoverButton>
       </form>
 
-      <p className="mt-8 text-center text-sm font-medium text-gray-500">
+      <p className="mt-7 text-center text-xs font-bold text-slate-600">
         Belum memiliki akun?{" "}
         <Link
           href="/register"
-          className="font-extrabold text-brand-600 transition-colors hover:text-brand-700 hover:underline"
+          className="font-black text-brand-600 hover:text-brand-700 underline underline-offset-2"
         >
           Daftar Sekarang
         </Link>

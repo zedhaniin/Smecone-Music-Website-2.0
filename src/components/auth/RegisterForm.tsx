@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import {
   AlertCircle,
-  ArrowRight,
   Eye,
   EyeOff,
   Loader2,
@@ -14,6 +13,7 @@ import {
   Mail,
   User,
 } from "lucide-react";
+import { InteractiveHoverButton } from "@/components/ui/InteractiveHoverButton";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -64,22 +64,19 @@ export function RegisterForm() {
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
+      transition={{ duration: 0.35 }}
     >
-      <div className="mb-7">
-        <span className="inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-brand-700 ring-1 ring-brand-200/70">
-          Registrasi Anggota Baru
-        </span>
-        <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900">
-          Gabung Smecone Music
+      <div className="mb-6">
+        <h1 className="font-display text-3xl font-black tracking-tight text-stage-950">
+          Membuat Akun
         </h1>
-        <p className="mt-2 text-sm text-slate-500">
-          Daftar akun siswa dan verifikasi instan menggunakan kode OTP ke email Gmail kamu.
+        <p className="mt-1.5 text-sm font-semibold text-slate-600">
+          Daftar akun siswa & verifikasi instan lewat kode OTP ke Gmail kamu.
         </p>
       </div>
 
       {error && (
-        <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700">
+        <div className="mb-5 flex items-start gap-2.5 rounded-2xl border-2 border-red-700 bg-red-50 px-4 py-3 text-xs font-bold text-red-800 shadow-[3px_3px_0px_#991b1b]">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
@@ -89,20 +86,20 @@ export function RegisterForm() {
         <div>
           <label
             htmlFor="name"
-            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
+            className="mb-1.5 block font-mono text-[11px] font-black uppercase tracking-wider text-stage-950"
           >
             Nama Lengkap
           </label>
           <div className="relative">
-            <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stage-950" />
             <input
               id="name"
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Contoh: Nadissa Syifa"
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-4 text-sm font-medium text-slate-900 placeholder:text-slate-400 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              placeholder="Contoh: Sheren Olivia"
+              className="w-full rounded-2xl border-2 border-stage-950 bg-white py-3 pl-10 pr-4 text-sm font-bold text-stage-950 placeholder:text-slate-400 transition hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#090514] focus:-translate-y-0.5 focus:border-brand-600 focus:shadow-[4px_4px_0px_#6d28d9] focus:outline-none"
             />
           </div>
         </div>
@@ -110,12 +107,12 @@ export function RegisterForm() {
         <div>
           <label
             htmlFor="email"
-            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
+            className="mb-1.5 block font-mono text-[11px] font-black uppercase tracking-wider text-stage-950"
           >
             Email Aktif (Gmail)
           </label>
           <div className="relative">
-            <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stage-950" />
             <input
               id="email"
               type="email"
@@ -123,7 +120,7 @@ export function RegisterForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nama@gmail.com"
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-4 text-sm font-medium text-slate-900 placeholder:text-slate-400 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              className="w-full rounded-2xl border-2 border-stage-950 bg-white py-3 pl-10 pr-4 text-sm font-bold text-stage-950 placeholder:text-slate-400 transition hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#090514] focus:-translate-y-0.5 focus:border-brand-600 focus:shadow-[4px_4px_0px_#6d28d9] focus:outline-none"
             />
           </div>
         </div>
@@ -131,12 +128,12 @@ export function RegisterForm() {
         <div>
           <label
             htmlFor="password"
-            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
+            className="mb-1.5 block font-mono text-[11px] font-black uppercase tracking-wider text-stage-950"
           >
             Password (Min. 8 Karakter)
           </label>
           <div className="relative">
-            <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stage-950" />
             <input
               id="password"
               type={showPassword ? "text" : "password"}
@@ -145,13 +142,13 @@ export function RegisterForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimal 8 karakter"
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-11 text-sm font-medium text-slate-900 placeholder:text-slate-400 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              className="w-full rounded-2xl border-2 border-stage-950 bg-white py-3 pl-10 pr-11 text-sm font-bold text-stage-950 placeholder:text-slate-400 transition hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#090514] focus:-translate-y-0.5 focus:border-brand-600 focus:shadow-[4px_4px_0px_#6d28d9] focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label="Tampilkan password"
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:bg-slate-200/60 hover:text-slate-600"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-500 hover:bg-brand-50 hover:text-stage-950"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -165,12 +162,12 @@ export function RegisterForm() {
         <div>
           <label
             htmlFor="passwordConfirmation"
-            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600"
+            className="mb-1.5 block font-mono text-[11px] font-black uppercase tracking-wider text-stage-950"
           >
             Konfirmasi Password
           </label>
           <div className="relative">
-            <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stage-950" />
             <input
               id="passwordConfirmation"
               type={showPassword ? "text" : "password"}
@@ -179,15 +176,17 @@ export function RegisterForm() {
               value={passwordConfirmation}
               onChange={(e) => setPasswordConfirmation(e.target.value)}
               placeholder="Ulangi password"
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-4 text-sm font-medium text-slate-900 placeholder:text-slate-400 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+              className="w-full rounded-2xl border-2 border-stage-950 bg-white py-3 pl-10 pr-4 text-sm font-bold text-stage-950 placeholder:text-slate-400 transition hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#090514] focus:-translate-y-0.5 focus:border-brand-600 focus:shadow-[4px_4px_0px_#6d28d9] focus:outline-none"
             />
           </div>
         </div>
 
-        <button
+        <InteractiveHoverButton
           type="submit"
           disabled={loading}
-          className="group mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-950 px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-brand-950/20 transition-all hover:bg-brand-800 hover:-translate-y-0.5 disabled:opacity-60 disabled:pointer-events-none"
+          variant="primary"
+          className="mt-2 w-full"
+          showArrow={!loading}
         >
           {loading ? (
             <>
@@ -195,19 +194,16 @@ export function RegisterForm() {
               <span>Mengirim Kode OTP...</span>
             </>
           ) : (
-            <>
-              <span>Daftar & Kirim OTP</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </>
+            <span>Daftar & Kirim OTP</span>
           )}
-        </button>
+        </InteractiveHoverButton>
       </form>
 
-      <p className="mt-7 text-center text-xs font-medium text-slate-500">
+      <p className="mt-7 text-center text-xs font-bold text-slate-600">
         Sudah punya akun?{" "}
         <Link
           href="/login"
-          className="font-extrabold text-brand-600 hover:text-brand-700"
+          className="font-black text-brand-600 hover:text-brand-700 underline underline-offset-2"
         >
           Masuk di sini
         </Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import {
@@ -10,6 +10,9 @@ import {
   Loader2,
   RefreshCw,
 } from "lucide-react";
+import { CodeSlots } from "@/components/ui/CodeSlots";
+import { fireCelebrationSideCannons } from "@/components/ui/Confetti";
+import { InteractiveHoverButton } from "@/components/ui/InteractiveHoverButton";
 
 export function VerifyOtpForm({
   email,
@@ -19,9 +22,9 @@ export function VerifyOtpForm({
   initialDevHint?: string | null;
 }) {
   const router = useRouter();
-  const [digits, setDigits] = useState<string[]>(["", "", "", "", "", ""]);
-  const inputsRef = useRef<Array<HTMLInputElement | null>>([]);
+  const [otp, setOtp] = useState("");
   const [loading, setLoading] = useState(false);
+  const [verifiedSuccess, setVerifiedSuccess] = useState(false);
   const [resending, setResending] = useState(false);
   const [cooldown, setCooldown] = useState(60);
   const [error, setError] = useState<string | null>(null);
@@ -36,44 +39,8 @@ export function VerifyOtpForm({
     return () => clearInterval(timer);
   }, [cooldown]);
 
-  function handleChange(index: number, value: string) {
-    const clean = value.replace(/\D/g, "");
-    if (!clean) {
-      const next = [...digits];
-      next[index] = "";
-      setDigits(next);
-      return;
-    }
-
-    if (clean.length > 1) {
-      const pasted = clean.slice(0, 6).split("");
-      const next = [...digits];
-      pasted.forEach((char, offset) => {
-        if (index + offset < 6) next[index + offset] = char;
-      });
-      setDigits(next);
-      const focusIdx = Math.min(5, index + pasted.length);
-      inputsRef.current[focusIdx]?.focus();
-      return;
-    }
-
-    const next = [...digits];
-    next[index] = clean;
-    setDigits(next);
-    if (index < 5) {
-      inputsRef.current[index + 1]?.focus();
-    }
-  }
-
-  function handleKeyDown(index: number, e: React.KeyboardEvent<HTMLInputElement>) {
-    if (e.key === "Backspace" && !digits[index] && index > 0) {
-      inputsRef.current[index - 1]?.focus();
-    }
-  }
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const otp = digits.join("");
     if (otp.length !== 6) {
       setError("Masukkan 6 digit kode OTP.");
       return;
@@ -97,8 +64,14 @@ export function VerifyOtpForm({
         return;
       }
 
-      router.push(data.redirectTo || "/dashboard");
-      router.refresh();
+      setVerifiedSuccess(true);
+      setInfo("Akun aktif! Mengarahkan ke dashboard...");
+      fireCelebrationSideCannons();
+
+      setTimeout(() => {
+        router.push(data.redirectTo || "/dashboard");
+        router.refresh();
+      }, 900);
     } catch {
       setError("Gagal memverifikasi OTP. Coba lagi.");
       setLoading(false);
@@ -140,68 +113,66 @@ export function VerifyOtpForm({
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
+      transition={{ duration: 0.35 }}
     >
       <div className="mb-7">
-        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-100 text-brand-700">
+        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-stage-950 bg-brand-600 text-white transition-all hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#090514]">
           <KeyRound className="h-6 w-6" />
         </div>
-        <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-slate-900">
+        <h1 className="mt-4 font-display text-3xl font-black tracking-tight text-stage-950">
           Verifikasi Kode OTP
         </h1>
-        <p className="mt-2 text-sm text-slate-500">
-          Kami telah mengirimkan kode 6 digit ke{" "}
-          <span className="font-bold text-slate-800">{email}</span>.
+        <p className="mt-2 text-sm font-semibold text-slate-600">
+          Masukkan kode 6 digit yang dikirim ke{" "}
+          <span className="font-black text-stage-950 underline decoration-brand-500">
+            {email}
+          </span>
+          .
         </p>
       </div>
 
       {error && (
-        <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700">
+        <div className="mb-5 flex items-start gap-2.5 rounded-2xl border-2 border-red-700 bg-red-50 px-4 py-3 text-xs font-bold text-red-800 shadow-[3px_3px_0px_#991b1b]">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
 
       {info && (
-        <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-700">
+        <div className="mb-5 flex items-start gap-2.5 rounded-2xl border-2 border-emerald-700 bg-emerald-50 px-4 py-3 text-xs font-bold text-emerald-800 shadow-[3px_3px_0px_#065f46]">
           <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
           <span>{info}</span>
         </div>
       )}
 
       {devHint && (
-        <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-800">
-          SMTP sedang fallback lokal — Kode OTP dev kamu:{" "}
-          <span className="font-mono font-extrabold text-amber-950">{devHint}</span>
+        <div className="mb-5 rounded-2xl border-2 border-amber-700 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-900 shadow-[3px_3px_0px_#92400e]">
+          SMTP fallback lokal — Kode OTP dev:{" "}
+          <span className="font-mono font-black text-amber-950">{devHint}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="flex items-center justify-between gap-2 sm:gap-3">
-          {digits.map((digit, index) => (
-            <input
-              key={index}
-              ref={(el) => {
-                inputsRef.current[index] = el;
-              }}
-              type="text"
-              inputMode="numeric"
-              maxLength={6}
-              value={digit}
-              onChange={(e) => handleChange(index, e.target.value)}
-              onKeyDown={(e) => handleKeyDown(index, e)}
-              aria-label={`Digit OTP ${index + 1}`}
-              className="h-14 w-full rounded-2xl border-2 border-slate-200 bg-slate-50 text-center font-mono text-xl font-extrabold text-slate-900 transition focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/15"
-            />
-          ))}
-        </div>
+        <CodeSlots
+          value={otp}
+          onChange={setOtp}
+          disabled={loading || verifiedSuccess}
+          ariaLabel="6-digit kode verifikasi OTP"
+        />
 
-        <button
+        <InteractiveHoverButton
           type="submit"
-          disabled={loading}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-950 px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-brand-950/20 transition-all hover:bg-brand-800 disabled:opacity-60"
+          disabled={loading || verifiedSuccess}
+          variant={verifiedSuccess ? "dark" : "primary"}
+          className="w-full"
+          showArrow={!loading && !verifiedSuccess}
         >
-          {loading ? (
+          {verifiedSuccess ? (
+            <>
+              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+              <span>Terverifikasi!</span>
+            </>
+          ) : loading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
               <span>Memverifikasi...</span>
@@ -209,16 +180,16 @@ export function VerifyOtpForm({
           ) : (
             <span>Verifikasi & Aktifkan Akun</span>
           )}
-        </button>
+        </InteractiveHoverButton>
       </form>
 
-      <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5 text-xs">
-        <span className="font-medium text-slate-500">Tidak menerima kode?</span>
+      <div className="mt-6 flex items-center justify-between border-t-2 border-stage-950/10 pt-5 text-xs">
+        <span className="font-bold text-slate-600">Tidak menerima kode?</span>
         <button
           type="button"
           onClick={handleResend}
-          disabled={cooldown > 0 || resending}
-          className="inline-flex items-center gap-1.5 font-extrabold text-brand-600 hover:text-brand-700 disabled:text-slate-400"
+          disabled={cooldown > 0 || resending || verifiedSuccess}
+          className="inline-flex items-center gap-1.5 rounded-xl border-2 border-stage-950 bg-brand-50 px-3 py-1.5 font-black text-stage-950 transition-all hover:-translate-y-0.5 hover:bg-brand-100 hover:shadow-[3px_3px_0px_#090514] disabled:opacity-50"
         >
           <RefreshCw
             className={`h-3.5 w-3.5 ${resending ? "animate-spin" : ""}`}

@@ -10,7 +10,7 @@ export default async function PublicLayout({
   const user = await getCurrentUser();
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-white neo-dots text-stage-950">
       <PublicNavbar
         user={user ? { name: user.name, isAdmin: user.isAdmin } : null}
       />

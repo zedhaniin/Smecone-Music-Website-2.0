@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ExternalLink, Maximize2, X } from "lucide-react";
+import { ExternalLink, Maximize2, Sparkles, X } from "lucide-react";
 import { InstagramIcon, YoutubeIcon } from "@/components/ui/BrandIcons";
+import { fireSmeconeConfetti } from "@/components/ui/Confetti";
 import { extractInstagramEmbedPath, extractYoutubeId } from "@/lib/embed";
 
 export interface ShowcaseItem {
@@ -40,7 +41,7 @@ export function StageShowcaseGrid({
   return (
     <>
       {showFilters && (
-        <div className="mb-8 flex flex-wrap items-center gap-2">
+        <div className="mb-8 flex flex-wrap items-center gap-2.5">
           {[
             { key: "all", label: `Semua (${showcases.length})` },
             {
@@ -62,10 +63,10 @@ export function StageShowcaseGrid({
               onClick={() =>
                 setFilter(tab.key as "all" | "youtube" | "instagram")
               }
-              className={`rounded-full px-4 py-2 text-xs font-extrabold transition ${
+              className={`rounded-xl border-2 border-stage-950 px-4 py-2 text-xs font-black transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#090514] ${
                 filter === tab.key
-                  ? "bg-brand-950 text-white shadow-md"
-                  : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                  ? "bg-brand-600 text-white"
+                  : "bg-white text-stage-950 hover:bg-brand-50"
               }`}
             >
               {tab.label}
@@ -74,7 +75,7 @@ export function StageShowcaseGrid({
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((item) => {
           const ytId =
             item.embedType === "youtube"
@@ -88,10 +89,10 @@ export function StageShowcaseGrid({
           return (
             <div
               key={item.id}
-              className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-md shadow-slate-200/50 transition-all duration-300 hover:-translate-y-2 hover:border-brand-300 hover:shadow-2xl hover:shadow-brand-500/15"
+              className="group flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-stage-950 bg-white transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-1.5 hover:shadow-[7px_7px_0px_#6d28d9]"
             >
-              {/* Direct Embedded Media Container (matches Laravel) */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
+              {/* Direct Embedded Media Container */}
+              <div className="relative aspect-[16/9] w-full overflow-hidden border-b-2 border-stage-950 bg-stage-950">
                 {item.embedType === "youtube" && ytId ? (
                   <iframe
                     src={`https://www.youtube.com/embed/${ytId}`}
@@ -120,7 +121,7 @@ export function StageShowcaseGrid({
               {/* Card Body */}
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
-                  <h3 className="text-lg font-extrabold leading-snug tracking-tight text-slate-900 group-hover:text-brand-700 transition-colors">
+                  <h3 className="font-display text-lg font-black leading-snug tracking-tight text-stage-950 group-hover:text-brand-600 transition-colors">
                     {item.title}
                   </h3>
                   {item.description && (
@@ -130,12 +131,24 @@ export function StageShowcaseGrid({
                   )}
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
-                  <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider ${
+                <div className="mt-6 flex items-center justify-between border-t-2 border-stage-950/10 pt-4">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      fireSmeconeConfetti({
+                        particleCount: 40,
+                        origin: {
+                          x: (rect.left + rect.width / 2) / window.innerWidth,
+                          y: (rect.top + rect.height / 2) / window.innerHeight,
+                        },
+                      });
+                    }}
+                    title="Apresiasi karya!"
+                    className={`inline-flex items-center gap-1.5 rounded-lg border border-stage-950 px-2.5 py-1 text-[11px] font-black uppercase tracking-wider transition hover:-translate-y-0.5 ${
                       item.embedType === "youtube"
-                        ? "bg-red-50 text-red-600 ring-1 ring-red-200/60"
-                        : "bg-pink-50 text-pink-600 ring-1 ring-pink-200/60"
+                        ? "bg-red-50 text-red-700"
+                        : "bg-brand-50 text-brand-700"
                     }`}
                   >
                     {item.embedType === "youtube" ? (
@@ -149,16 +162,17 @@ export function StageShowcaseGrid({
                         <span>Instagram</span>
                       </>
                     )}
-                  </span>
+                    <Sparkles className="h-3 w-3 opacity-70" />
+                  </button>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5">
                     <button
                       type="button"
                       onClick={() => setActiveItem(item)}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 transition-colors hover:text-brand-600"
+                      className="inline-flex items-center gap-1 rounded-lg border border-stage-950 bg-stage-950 px-2.5 py-1 text-xs font-extrabold text-white transition hover:bg-brand-600"
                       title="Perbesar di Modal"
                     >
-                      <Maximize2 className="h-3.5 w-3.5" />
+                      <Maximize2 className="h-3 w-3" />
                       <span>Fokus</span>
                     </button>
 
@@ -166,10 +180,10 @@ export function StageShowcaseGrid({
                       href={item.embedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 transition-colors hover:text-brand-600"
+                      className="inline-flex items-center gap-1 rounded-lg border border-stage-950 bg-white px-2.5 py-1 text-xs font-extrabold text-stage-950 transition hover:bg-brand-50"
                     >
                       <span>Buka</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
+                      <ExternalLink className="h-3 w-3" />
                     </a>
                   </div>
                 </div>
@@ -187,24 +201,24 @@ export function StageShowcaseGrid({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveItem(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-stage-950/90 p-4 backdrop-blur-xl"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-stage-950/90 p-4 backdrop-blur-md"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-stage-900 text-white shadow-2xl"
+              className="relative w-full max-w-4xl overflow-hidden rounded-3xl border-2 border-white bg-stage-900 text-white shadow-[8px_8px_0px_#6d28d9]"
             >
-              <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+              <div className="flex items-center justify-between border-b-2 border-white/15 px-6 py-4">
                 <div className="min-w-0 pr-4">
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-brand-300">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-brand-300">
                     Stage Theater •{" "}
                     {activeItem.embedType === "youtube"
                       ? "YouTube"
                       : "Instagram"}
                   </p>
-                  <h3 className="truncate text-base sm:text-lg font-extrabold text-white">
+                  <h3 className="truncate font-display text-base sm:text-lg font-black text-white">
                     {activeItem.title}
                   </h3>
                 </div>
@@ -212,7 +226,7 @@ export function StageShowcaseGrid({
                   type="button"
                   onClick={() => setActiveItem(null)}
                   aria-label="Tutup Player"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white transition hover:bg-brand-600"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -244,7 +258,7 @@ export function StageShowcaseGrid({
                       href={activeItem.embedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-xl bg-brand-600 px-5 py-3 text-sm font-bold text-white"
+                      className="rounded-xl border-2 border-white bg-brand-600 px-5 py-3 text-sm font-extrabold text-white"
                     >
                       Buka Konten di Tab Baru
                     </a>

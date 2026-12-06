@@ -1,19 +1,23 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeftRight } from "lucide-react";
 
-export function AuthVisualStage() {
+export function AuthVisualStage({
+  isRegister = false,
+}: {
+  isRegister?: boolean;
+}) {
   return (
-    <div className="relative hidden lg:flex lg:w-1/2 flex-col justify-between overflow-hidden bg-gradient-to-br from-brand-600 via-brand-700 to-brand-800 p-10 lg:p-14 text-white">
-      {/* Background subtle glow overlay */}
-      <div className="pointer-events-none absolute -right-20 -bottom-20 h-96 w-96 rounded-full bg-brand-400/20 blur-3xl" />
-
-      {/* Top-Left Logo & Title */}
-      <div className="relative z-10 flex items-center gap-3.5">
+    <div className="flex h-full w-full flex-col justify-between p-10 lg:p-12 text-white">
+      {/* Top: Simplified Logo + Name */}
+      <div className="flex items-center">
         <Link
           href="/"
-          className="group flex items-center gap-3.5 transition-transform duration-300 hover:scale-[1.02]"
+          className="group inline-flex items-center gap-3.5 transition-transform duration-200 hover:-translate-y-0.5"
         >
-          <div className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 shadow-lg">
+          <div className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border-2 border-white bg-white p-1 transition-all group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[4px_4px_0px_#090514]">
             <Image
               src="/images/logo.png"
               alt="Smecone Music Logo"
@@ -22,29 +26,31 @@ export function AuthVisualStage() {
               className="h-full w-full rounded-xl object-cover"
             />
           </div>
-          <span className="text-2xl font-black tracking-tight text-white">
+          <span className="font-display text-2xl font-black tracking-tight text-white">
             Smecone Music
           </span>
         </Link>
       </div>
 
-      {/* Center Headline & Quote */}
-      <div className="relative z-10 my-auto max-w-lg py-12">
-        <h1 className="font-display text-4xl lg:text-5xl font-extrabold leading-[1.15] tracking-tight text-white">
-          When the world fall, <br />
-          music speaks.
-        </h1>
-        <p className="mt-6 text-base font-medium leading-relaxed text-brand-100/90">
-          Platform sistem informasi dan e-layanan ekstrakurikuler musik SMKN 1
-          Purwokerto yang modern, kreatif, dan nyaman digunakan.
-        </p>
+      {/* Center: Title + Action Button */}
+      <div className="my-auto flex flex-col items-start py-10">
+        <h2 className="font-display text-3xl xl:text-4xl font-black leading-tight tracking-tight text-white">
+          {isRegister ? "Gabung Smecone Music" : "Selamat Datang Kembali"}
+        </h2>
+
+        <div className="mt-7">
+          <Link
+            href={isRegister ? "/login" : "/register"}
+            className="inline-flex items-center gap-2.5 rounded-2xl border-2 border-stage-950 bg-white px-6 py-3.5 text-sm font-black text-stage-950 transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-stage-950 hover:text-white hover:shadow-[5px_5px_0px_#090514] active:translate-x-0 active:translate-y-0 active:shadow-none"
+          >
+            <ArrowLeftRight className="h-4 w-4 shrink-0" />
+            <span>{isRegister ? "Login" : "Daftar Sekarang"}</span>
+          </Link>
+        </div>
       </div>
 
-      {/* Bottom Left Copyright */}
-      <div className="relative z-10 text-xs font-semibold text-brand-200/80">
-        &copy; {new Date().getFullYear()} Smecone Music SMKN 1 Purwokerto. Hak
-        Cipta Dilindungi.
-      </div>
+      {/* Spacer for clean vertical centering */}
+      <div className="h-6" aria-hidden="true" />
     </div>
   );
 }

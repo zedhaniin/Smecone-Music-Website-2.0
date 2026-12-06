@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAllGalleriesWithCounts } from "@/lib/public-data";
 import { GalleryExplorer } from "@/components/public/GalleryExplorer";
+import { KineticText } from "@/components/ui/KineticText";
 
 export const dynamic = "force-dynamic";
 
@@ -35,23 +36,19 @@ export default async function GalleryPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-950 via-brand-900 to-stage-950 pt-32 pb-20 text-white sm:pt-40 sm:pb-24">
-        <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
-        <div className="stage-noise pointer-events-none absolute inset-0 opacity-40" />
-
-        <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Galeri Kegiatan
+      <section className="pt-32 pb-10 sm:pt-36 sm:pb-12">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+          <h1 className="font-display text-4xl font-black tracking-tight text-stage-950 sm:text-5xl">
+            <KineticText text="Galeri Kegiatan" />
           </h1>
-          <p className="mt-4 text-base sm:text-lg font-medium leading-relaxed text-slate-300">
+          <p className="mt-4 text-base sm:text-lg font-semibold leading-relaxed text-slate-600">
             Dokumentasi momen berharga, penampilan panggung, konser, sesi
             latihan, dan kegiatan seru Smecone Music.
           </p>
         </div>
       </section>
 
-      <section className="min-h-screen bg-slate-50/80 py-16 sm:py-24">
+      <section className="min-h-screen py-10 pb-20 sm:py-14 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <GalleryExplorer galleries={galleries} />
         </div>

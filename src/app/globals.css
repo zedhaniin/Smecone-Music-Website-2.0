@@ -2,7 +2,9 @@
 
 @theme {
   --font-sans: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), sans-serif;
+  --font-display: var(--font-bricolage), var(--font-jakarta), sans-serif;
+  --font-serif-editorial: var(--font-playfair), Georgia, serif;
+  --font-geo: var(--font-space), sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
   /* Smecone Music Brand Colors - Purple palette inspired by PDL */
@@ -27,6 +29,8 @@
   --animate-marquee: marquee 32s linear infinite;
   --animate-marquee-slow: marquee 70s linear infinite;
   --animate-marquee-reverse: marquee-reverse 45s linear infinite;
+  --animate-drift-up: drift-up 28s linear infinite;
+  --animate-drift-down: drift-down 32s linear infinite;
   --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
 
   @keyframes marquee {
@@ -44,6 +48,24 @@
     }
     100% {
       transform: translateX(0%);
+    }
+  }
+
+  @keyframes drift-up {
+    0% {
+      transform: translateY(0%);
+    }
+    100% {
+      transform: translateY(-50%);
+    }
+  }
+
+  @keyframes drift-down {
+    0% {
+      transform: translateY(-50%);
+    }
+    100% {
+      transform: translateY(0%);
     }
   }
 
@@ -112,6 +134,12 @@ html {
 .stage-noise {
   background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
   background-size: 24px 24px;
+}
+
+/* Neo-Brutalist Crisp Dot Paper Texture on White */
+.neo-dots {
+  background-image: radial-gradient(rgba(9, 5, 20, 0.11) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
 }
 
 /* Touch & Mobile UX Optimization */

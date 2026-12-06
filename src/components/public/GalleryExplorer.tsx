@@ -34,27 +34,27 @@ export function GalleryExplorer({
 
   return (
     <div>
-      {/* Search Bar */}
-      <div className="mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      {/* Neo-Brutalist Search Bar */}
+      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-md">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-stage-950" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari album kegiatan atau lokasi (misal: SAF, MARA)..."
-            className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm font-medium text-slate-800 shadow-xs placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            className="w-full rounded-2xl border-2 border-stage-950 bg-white py-3 pl-11 pr-4 text-sm font-bold text-stage-950 placeholder:text-slate-400 transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#090514] focus:-translate-x-0.5 focus:-translate-y-0.5 focus:border-brand-600 focus:shadow-[5px_5px_0px_#6d28d9] focus:outline-none"
           />
         </div>
-        <p className="text-xs font-bold text-slate-500">
-          Menampilkan <span className="text-brand-700">{filtered.length}</span>{" "}
+        <div className="inline-flex self-start rounded-xl border-2 border-stage-950 bg-white px-4 py-2 text-xs font-extrabold text-stage-950 transition-all hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#090514]">
+          Menampilkan <span className="mx-1 text-brand-600">{filtered.length}</span>{" "}
           album dokumentasi
-        </p>
+        </div>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-3xl border border-slate-200 bg-white p-14 text-center">
-          <p className="text-sm font-bold text-slate-600">
+        <div className="rounded-3xl border-2 border-stage-950 bg-white p-14 text-center transition-all hover:-translate-y-1 hover:shadow-[6px_6px_0px_#090514]">
+          <p className="text-sm font-bold text-slate-700">
             Tidak ada album galeri yang cocok dengan pencarian &ldquo;{search}
             &rdquo;.
           </p>
@@ -70,9 +70,9 @@ export function GalleryExplorer({
             >
               <Link
                 href={`/gallery/${gallery.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-600/15"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border-2 border-stage-950 bg-white transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-1.5 hover:shadow-[7px_7px_0px_#6d28d9]"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b-2 border-stage-950 bg-stage-950">
                   <Image
                     src={gallery.imageUrl}
                     alt={gallery.title}
@@ -80,16 +80,16 @@ export function GalleryExplorer({
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-black/30" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-stage-950/70 via-transparent to-black/25" />
 
                   {gallery.eventDateFormatted && (
-                    <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-900/80 px-3 py-1 text-[11px] font-extrabold text-white backdrop-blur-md">
-                      <Calendar className="h-3.5 w-3.5 text-brand-400" />
+                    <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5 rounded-xl border-2 border-stage-950 bg-white px-3 py-1 text-[11px] font-black text-stage-950">
+                      <Calendar className="h-3.5 w-3.5 text-brand-600" />
                       <span>{gallery.eventDateFormatted}</span>
                     </div>
                   )}
 
-                  <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5 rounded-full border border-brand-500/30 bg-brand-950/85 px-3 py-1 text-[11px] font-extrabold text-brand-200 backdrop-blur-md">
+                  <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5 rounded-xl border-2 border-stage-950 bg-brand-600 px-3 py-1 text-[11px] font-black text-white">
                     <ImageIcon className="h-3.5 w-3.5" />
                     <span>{Math.max(1, gallery.photosCount)} Foto</span>
                   </div>
@@ -98,12 +98,12 @@ export function GalleryExplorer({
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
                     {gallery.location && (
-                      <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-brand-600">
+                      <div className="mb-2 flex items-center gap-1.5 font-mono text-[11px] font-bold text-brand-700">
                         <MapPin className="h-3.5 w-3.5 shrink-0" />
                         <span className="truncate">{gallery.location}</span>
                       </div>
                     )}
-                    <h3 className="line-clamp-2 text-lg sm:text-xl font-extrabold leading-snug tracking-tight text-slate-900 group-hover:text-brand-700 transition-colors">
+                    <h3 className="line-clamp-2 font-display text-lg sm:text-xl font-black leading-snug tracking-tight text-stage-950 group-hover:text-brand-600 transition-colors">
                       {gallery.title}
                     </h3>
                     <p className="mt-2.5 line-clamp-3 text-xs sm:text-sm font-medium leading-relaxed text-slate-600">
@@ -112,11 +112,11 @@ export function GalleryExplorer({
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
-                    <span className="text-xs font-extrabold text-brand-600 group-hover:text-brand-700">
+                  <div className="mt-6 flex items-center justify-between border-t-2 border-stage-950/10 pt-4">
+                    <span className="text-xs font-black text-stage-950 group-hover:text-brand-600">
                       Lihat Detail Event & Foto
                     </span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-all group-hover:translate-x-1 group-hover:bg-brand-600 group-hover:text-white">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-xl border-2 border-stage-950 bg-brand-50 text-stage-950 transition-all group-hover:translate-x-1 group-hover:bg-brand-600 group-hover:text-white">
                       <ArrowRight className="h-4 w-4" />
                     </div>
                   </div>
