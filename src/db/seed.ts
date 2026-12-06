@@ -1,6 +1,4 @@
-import { loadLocalEnv } from "./env";
-loadLocalEnv();
-
+import "./env";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import bcrypt from "bcryptjs";
